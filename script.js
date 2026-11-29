@@ -1634,6 +1634,7 @@ function updateCartLanguage() {
   document.querySelectorAll("#checkoutProgress b").forEach((element, index) => { element.textContent = progress[index]; });
   document.getElementById("checkoutProgress").setAttribute("aria-label", ar ? "خطوات إتمام الطلب" : "Checkout progress");
   checkoutBack.textContent = ar ? "رجوع" : "Back";
+  document.getElementById("cartAddMore").textContent = ar ? "إضافة طلب آخر" : "Add more items";
   document.getElementById("menuAddToCart").textContent = ar ? "أضف للسلة" : "Add to cart";
   document.querySelector(".item-note > span").textContent = ar ? "طلب خاص" : "Special request";
   menuItemNote.placeholder = ar ? "مثال: بدون بصل" : "For example: no onions";
@@ -1685,6 +1686,13 @@ function updateCartLanguage() {
 
 document.getElementById("menuAddToCart").addEventListener("click", addCurrentItemToCart);
 cartTrigger.addEventListener("click", () => openCart(1));
+function continueShopping() {
+  cartDialog.close();
+  document.body.classList.remove("is-locked");
+  chooseCategory(state.category, true);
+}
+document.getElementById("cartAddMore").addEventListener("click", continueShopping);
+
 document.getElementById("cartClose").addEventListener("click", () => cartDialog.close());
 document.getElementById("cartBrowse").addEventListener("click", () => { cartDialog.close(); document.getElementById("menu").scrollIntoView({ behavior: "smooth" }); });
 cartDialog.addEventListener("click", event => { if (event.target === cartDialog) cartDialog.close(); });
