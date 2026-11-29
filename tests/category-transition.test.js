@@ -74,11 +74,10 @@ test('scroll reaches the top before changing category and reduced motion still w
       assert.equal(events.some(event => event[0] === 'category'), false);
       queue.shift()(1800);
       assert.equal(events.some(event => event[0] === 'category'), false, 'slower return must still be running at 1.8 seconds');
-      queue.shift()(3800);
-      assert.equal(events.some(event => event[0] === 'category'), false, 'very slow return lasts beyond 3.8 seconds');
-      queue.shift()(4200);
-      assert.equal(events.some(event => event[0] === 'category'), false, 'return remains gradual beyond 4.2 seconds');
-      queue.shift()(5500);
+      queue.shift()(3200);
+      assert.equal(events.some(event => event[0] === 'category'), false, 'return remains gradual until near completion');
+      queue.shift()(3600);
+      assert.equal(events.some(event => event[0] === 'category'), true, 'short return completes at 3.6 seconds');
     }
     const changed = events.findIndex(event => event[0] === 'category');
     assert.deepEqual(events[changed - 1], ['scroll', 388]);
