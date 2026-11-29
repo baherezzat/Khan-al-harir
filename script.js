@@ -1013,7 +1013,7 @@ function updateActiveMenuCategory() {
   const sections = [...menuGrid.querySelectorAll("[data-menu-category]")];
   if (!sections.length) return;
   const bar = document.querySelector(".category-wrap");
-  const line = siteHeader.getBoundingClientRect().height + bar.getBoundingClientRect().height + 20;
+  const line = siteHeader.getBoundingClientRect().height + bar.getBoundingClientRect().height + 64;
   let active = sections[0];
   for (const section of sections) {
     if (section.getBoundingClientRect().top <= line) active = section;
