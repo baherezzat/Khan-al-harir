@@ -896,8 +896,7 @@ function normalizeText(value) {
 function filteredItems() {
   const query = normalizeText(state.query);
   return menuItems.filter(item => {
-    const inCategory = state.category === "all" || item.category === state.category;
-    if (!query) return inCategory;
+    if (!query) return true;
     const searchable = normalizeText(`${item.name} ${item.arabic} ${item.description} ${item.descriptionAr} ${arabicMenuDescriptions[item.category]} ${categoryLabels[item.category]} ${categoryLabelsAr[item.category]}`);
     return searchable.includes(query);
   });
@@ -987,125 +986,86 @@ function renderCategories() {
 function renderMenu() {
   const matches = filteredItems();
   const visibleItems = matches;
-  menuGrid.innerHTML = visibleItems.map(menuCard).join("");
+  menuGrid.innerHTML = menuCategories.map(category => {
+    const dishes = visibleItems.filter(item => item.category === category.id);
+    if (!dishes.length) return "";
+    return `<section class="menu-category-section" data-menu-category="${escapeHTML(category.id)}" aria-labelledby="menu-heading-${escapeHTML(category.id)}">
+      <h3 class="menu-category-heading" id="menu-heading-${escapeHTML(category.id)}">${escapeHTML(currentCategoryLabel(category.id))}</h3>
+      <div class="menu-grid">${dishes.map(menuCard).join("")}</div>
+    </section>`;
+  }).join("");
   emptyState.hidden = menuLoadState === "loading" || matches.length !== 0;
   menuGrid.hidden = matches.length === 0;
   clearSearch.hidden = state.query.length === 0;
 
-  const context = state.query.trim() || state.category === "all"
-    ? (currentLanguage === "ar" ? "طبقًا" : "dishes")
-    : currentCategoryLabel(state.category).toLowerCase();
-  menuCount.textContent = matches.length === 0
-    ? (currentLanguage === "ar" ? "لم نعثر على أطباق" : "No dishes found")
-    : currentLanguage === "ar"
-      ? `نعرض ${visibleItems.length} من ${matches.length} — ${context}`
-      : `Showing ${visibleItems.length} of ${matches.length} ${context}`;
-
-  const next = nextMenuCategory();
-  showMore.hidden = !next || Boolean(state.query.trim()) || matches.length === 0;
-  if (!showMore.hidden) {
-    showMore.textContent = currentLanguage === "ar"
-      ? `انتهى القسم — تابع النزول إلى ${currentCategoryLabel(next)} ↓`
-      : `End of section — keep scrolling to ${currentCategoryLabel(next)} ↓`;
-  }
-  document.getElementById("currentCategoryTitle").textContent = state.query.trim()
-    ? (currentLanguage === "ar" ? "نتائج البحث" : "Search results") : state.category === "all"
-    ? (currentLanguage === "ar" ? "كل الأطباق" : "All dishes") : currentCategoryLabel(state.category);
+  menuCount.textContent = currentLanguage === "ar" ? `${matches.length} طبقًا` : `${matches.length} dishes`;
+  showMore.hidden = true;
+  const title = document.getElementById("currentCategoryTitle");
+  title.hidden = !state.query.trim();
+  title.textContent = currentLanguage === "ar" ? "نتائج البحث" : "Search results";
   renderCategories();
+  requestAnimationFrame(updateActiveMenuCategory);
 }
 
-function nextMenuCategory() {
-  const sequence = ["all", ...menuCategories.filter(category => menuItems.some(item => item.category === category.id)).map(category => category.id)];
-  return sequence[sequence.indexOf(state.category) + 1] || null;
-}
-
-let categoryTransitionUntil = 0;
-let previousMenuScroll = window.scrollY;
-let categoryTransitionSerial = 0;
-let categoryScrollTimer;
-function cancelCategoryTransition() {
-  clearTimeout(categoryScrollTimer);
-  document.documentElement.classList.remove("is-changing-menu-category");
-  categoryTransitionSerial += 1;
-  categoryTransitionUntil = Date.now() + 1000;
-  previousMenuScroll = window.scrollY;
-}
-// User interaction takes precedence over an in-progress automatic return.
-document.addEventListener("pointerdown", event => {
-  if (categoryTransitionUntil === Infinity && event.target.closest('button, a, input, textarea, select, .menu-card')) cancelCategoryTransition();
-}, {passive: true});
-// During the short automatic return, do not let touch momentum fight the animation.
-function holdCategoryReturn(event) {
-  if (categoryTransitionUntil === Infinity && event.cancelable && !(event.touches?.length > 1)) event.preventDefault();
-}
-document.addEventListener("touchmove", holdCategoryReturn, {passive: false});
-document.addEventListener("wheel", holdCategoryReturn, {passive: false});
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" || event.target.matches("input, textarea, select")) cancelCategoryTransition();
-});
-document.addEventListener("click", event => {
-  if (event.target.closest('a[href^="#"]')) cancelCategoryTransition();
-});
-function selectMenuCategory(category) {
-  cancelCategoryTransition();
-  state.query = "";
-  menuSearch.value = "";
-  chooseCategory(category);
-}
-
-function goToMenuCategory(category) {
-  clearTimeout(categoryScrollTimer);
-  const serial = ++categoryTransitionSerial;
-  categoryTransitionUntil = Infinity;
-  document.documentElement.classList.add("is-changing-menu-category");
-  const startY = window.scrollY;
-  const top = document.querySelector(".category-wrap").getBoundingClientRect().top + window.scrollY - siteHeader.getBoundingClientRect().height - 12;
-  const targetY = Math.max(0, top);
-  const duration = prefersReducedMotion.matches ? 0 : Math.min(4400, Math.max(3600, Math.abs(startY - targetY) * 0.88));
-  const started = performance.now();
-  function finish() {
-    state.query = "";
-    menuSearch.value = "";
-    chooseCategory(category);
-    window.scrollTo({top: targetY, behavior: "instant"});
-    document.documentElement.classList.remove("is-changing-menu-category");
-    previousMenuScroll = window.scrollY;
-    categoryTransitionUntil = Date.now() + 600;
-    const active = categoryFilters.querySelector('[aria-pressed="true"]');
-    if (active) categoryFilters.scrollLeft += active.getBoundingClientRect().left - categoryFilters.getBoundingClientRect().left;
+// Category buttons navigate a continuous menu; scrolling never forces a return.
+function updateActiveMenuCategory() {
+  if (menuGrid.hidden || state.query.trim()) return;
+  const sections = [...menuGrid.querySelectorAll("[data-menu-category]")];
+  if (!sections.length) return;
+  const bar = document.querySelector(".category-wrap");
+  const line = siteHeader.getBoundingClientRect().height + bar.getBoundingClientRect().height + 20;
+  let active = sections[0];
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top <= line) active = section;
+    else break;
   }
-  function frame(now) {
-    if (serial !== categoryTransitionSerial) return;
-    const progress = duration ? Math.min(1, (now - started) / duration) : 1;
-    const eased = progress < .5 ? 4 * progress ** 3 : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-    window.scrollTo({top: startY + (targetY - startY) * eased, behavior: "instant"});
-    if (progress < 1) requestAnimationFrame(frame);
-    else finish();
-  }
-  requestAnimationFrame(frame);
+  setActiveMenuCategory(active.dataset.menuCategory);
 }
 
+function setActiveMenuCategory(category) {
+  state.category = category;
+  categoryFilters.querySelectorAll("button[data-category]").forEach(button => {
+    const selected = button.dataset.category === category;
+    const changed = button.getAttribute("aria-pressed") !== String(selected);
+    button.setAttribute("aria-pressed", String(selected));
+    if (selected && changed) {
+      const rect = button.getBoundingClientRect();
+      const viewport = categoryFilters.getBoundingClientRect();
+      if (rect.left < viewport.left || rect.right > viewport.right) {
+        categoryFilters.scrollLeft += rect.left - viewport.left - (viewport.width - rect.width) / 2;
+      }
+    }
+  });
+}
+
+let menuScrollFrame = false;
 window.addEventListener("scroll", () => {
-  clearTimeout(categoryScrollTimer);
-  const goingDown = window.scrollY > previousMenuScroll + 1;
-  previousMenuScroll = window.scrollY;
-  if (!goingDown) return;
-  if (Date.now() < categoryTransitionUntil || state.query.trim() || document.querySelector("dialog[open]")) return;
-  const next = nextMenuCategory();
-  const last = menuGrid.lastElementChild;
-  if (!next || !last || menuGrid.hidden || showMore.hidden) return;
-  // Trigger when the end-of-section label itself becomes readable, after the dishes.
-  const marker = showMore.getBoundingClientRect();
-  if (marker.top + marker.height / 2 <= window.innerHeight && marker.bottom > siteHeader.getBoundingClientRect().height) goToMenuCategory(next);
+  if (menuScrollFrame) return;
+  menuScrollFrame = true;
+  requestAnimationFrame(() => {
+    menuScrollFrame = false;
+    updateActiveMenuCategory();
+  });
 }, {passive: true});
+window.addEventListener("resize", updateActiveMenuCategory, {passive: true});
+
+function selectMenuCategory(category) {
+  chooseCategory(category, true);
+}
 
 function chooseCategory(category, shouldScroll = false) {
   state.defaultCategoryPending = false;
-  state.category = category === "all" || categoryLabels[category] ? category : "all";
-  state.visible = PAGE_SIZE;
-  renderMenu();
+  const hadQuery = Boolean(state.query);
+  state.query = "";
+  menuSearch.value = "";
+  if (hadQuery) renderMenu();
+  const sections = [...menuGrid.querySelectorAll("[data-menu-category]")];
+  const target = category === "all" ? sections[0] : sections.find(section => section.dataset.menuCategory === category);
+  if (!target) return;
+  setActiveMenuCategory(category);
   if (shouldScroll) {
-    document.getElementById("menu").scrollIntoView({ behavior: prefersReducedMotion.matches ? "auto" : "smooth" });
+    const offset = siteHeader.getBoundingClientRect().height + document.querySelector(".category-wrap").getBoundingClientRect().height + 12;
+    window.scrollTo({top: Math.max(0, window.scrollY + target.getBoundingClientRect().top - offset), behavior: prefersReducedMotion.matches ? "instant" : "smooth"});
   }
 }
 
@@ -1115,14 +1075,12 @@ categoryFilters.addEventListener("click", event => {
 });
 
 menuSearch.addEventListener("input", () => {
-  cancelCategoryTransition();
   state.query = menuSearch.value;
   state.visible = PAGE_SIZE;
   renderMenu();
 });
 
 clearSearch.addEventListener("click", () => {
-  cancelCategoryTransition();
   state.query = "";
   menuSearch.value = "";
   state.visible = PAGE_SIZE;
@@ -1137,11 +1095,6 @@ resetFilters.addEventListener("click", () => {
   menuSearch.value = "";
   renderMenu();
   menuSearch.focus();
-});
-
-showMore.addEventListener("click", () => {
-  const next = nextMenuCategory();
-  if (next) goToMenuCategory(next);
 });
 
 // Clicking any menu card opens a focused, bilingual dish detail dialog.

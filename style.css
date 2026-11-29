@@ -37,8 +37,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 20px); }
-html.is-changing-menu-category { scroll-behavior: auto !important; overflow-anchor: none; }
-html.is-changing-menu-category body { overflow-anchor: none; }
+
+
 body {
   margin: 0;
   min-width: 0;
@@ -1104,3 +1104,9 @@ html[dir="rtl"] .menu-card-options-badge { right: auto; left: 9px; }
   .reveal-prep { opacity: 1; transform: none; }
 }
 
+
+/* Keep category navigation visible while browsing the complete menu. */
+.category-wrap { position: sticky; top: var(--header-height); z-index: 30; background: var(--surface); padding-top: 8px; border-bottom: 1px solid var(--p-line); }
+.menu-sections { display: grid; gap: 28px; }
+.menu-category-heading { margin: 0 0 14px; color: var(--p-green); font-size: clamp(22px, 3vw, 32px); }
+.menu-more-wrap:has(#showMore[hidden]) { display: none; }

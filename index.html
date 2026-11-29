@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/hero-shawarma.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=20261123-smooth-category">
+  <link rel="stylesheet" href="style.css?v=20261129-sticky-menu">
   <script src="online-menu.js" defer></script>
-  <script src="script.js?v=20261129-quicker-return" defer></script>
+  <script src="script.js?v=20261129-sticky-menu" defer></script>
 </head>
 <body>
   <div id="fb-root"></div>
@@ -138,7 +138,7 @@
         </div>
 
         <h3 id="currentCategoryTitle" style="margin:8px 0 16px;color:#005431" aria-live="polite"></h3>
-        <div class="menu-grid" id="menuGrid"></div>
+        <div class="menu-sections" id="menuGrid"></div>
 
         <div class="empty-state" id="emptyState" hidden>
           <p lang="ar" dir="rtl">لا توجد نتائج</p>
@@ -250,7 +250,8 @@
           </div>
           <div class="official-hours">
             <span>Opening hours</span>
-            <strong id="openingHoursSummary">Every day: 9:00 AM – 4:00 AM</strong>          </div>
+            <strong id="openingHoursSummary">Every day: 9:00 AM – 4:00 AM</strong>
+          </div>
         </address>
       </div>
     </section>
