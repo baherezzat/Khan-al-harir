@@ -828,6 +828,8 @@ function setLanguage(language, persist = true) {
     ? "اكتشف منيو خان الحرير الحلبي والسوري الحالي مع الأسعار الرسمية بالجنيه المصري في القاهرة الجديدة."
     : "Explore Khan Al Harir’s current Halaby and Syrian menu with official EGP prices in New Cairo.";
   translateStaticContent(currentLanguage);
+  document.getElementById("creatorMadeBy").textContent = isArabic ? "تم صنعه بواسطة" : "Created by";
+  document.getElementById("creatorContact").textContent = isArabic ? "عاوز موقع لمشروعك؟ تواصل معنا" : "Want a website for your business? Get in touch";
   updateMenuSourceMessage();
   renderOfficialHours();
 
