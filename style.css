@@ -862,6 +862,7 @@ html[lang="ar"] .order-thanks h3 { font-family: var(--arabic-serif); }
   .menu-toggle, .mobile-nav { display: none !important; }
   .hero-content { padding-block: 112px 44px; }
   .hero h1 { font-size: clamp(6rem, 8.7vw, 9rem); }
+  html[lang="en"] .hero h1 { font-size: clamp(5.1rem, 7.4vw, 7.65rem); }
   .hero-kicker { font-size: 12px; }
   .hero-live-clock { gap: 12px; margin-bottom: 18px; padding: 8px 13px; }
   .hero-live-date { font-size: 11px; }
@@ -1171,7 +1172,7 @@ html[dir="rtl"] .menu-card-options-badge { right: auto; left: 9px; }
  .hero-content { min-height: 550px; display: flex; flex-direction: column; padding-block: 100px 28px; }
  .hero-kicker { font-size: 9px; margin-bottom: 12px; }
  html[lang="ar"] .hero h1, .hero h1 { max-width: none; font-size: 39px; line-height: 1.35; }
- html[lang="en"] .hero h1 { font-size: clamp(2.5rem, 11vw, 3.5rem); line-height: 1.02; }
+ html[lang="en"] .hero h1 { font-size: clamp(2.125rem, 9.35vw, 3rem); line-height: 1.02; }
  .hero-bottom { margin-top: auto; gap: 14px; }
  .hero-bottom > p { font-size: 13px; }
  .cuisine-gateways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
