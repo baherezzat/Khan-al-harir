@@ -1139,3 +1139,8 @@ html[dir="rtl"] .menu-card-options-badge { right: auto; left: 9px; }
 }
 
 @media (max-width:899px) { .hero-scrim { background:linear-gradient(180deg,rgba(8,23,17,.68),rgba(8,23,17,.16) 42%,rgba(8,23,17,.18) 65%,rgba(8,23,17,.9)); } }
+
+@media (max-width: 899px) {
+  .cuisine-gateways { gap: 0; padding: 0; border: 0; }
+  .cuisine-gateways .cuisine-tile { border: 0; margin: 0; border-radius: 0; }
+}
