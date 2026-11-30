@@ -1146,10 +1146,10 @@ html[dir="rtl"] .menu-card-options-badge { right: auto; left: 9px; }
 }
 
 /* A clear, touch-friendly credit linking to the website creator. */
-.creator-credit { display: grid; gap: 6px; width: fit-content; max-width: 100%; padding: 14px 18px; border: 1px solid rgba(245,243,237,.28); border-radius: 12px; background: rgba(255,255,255,.04); color: var(--p-paper); text-decoration: none; transition: background 180ms ease, border-color 180ms ease; }
+.creator-credit { display: grid; gap: 4px; width: fit-content; max-width: 100%; padding: 10px 14px; border: 1px solid rgba(245,243,237,.28); border-radius: 10px; background: rgba(255,255,255,.04); color: var(--p-paper); text-decoration: none; transition: background 180ms ease, border-color 180ms ease; }
 .creator-credit:hover { background: rgba(255,255,255,.09); border-color: var(--p-orange); }
-.creator-credit-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; font-size: 13px; }
-.creator-credit strong { font-family: var(--sans); font-size: clamp(19px, 3vw, 24px); font-weight: 800; }
-.creator-arrow { color: var(--p-orange); font-size: 24px; }
-.creator-contact { color: var(--p-cream); font-size: 12px; line-height: 1.8; }
-@media (max-width: 599px) { .creator-credit { width: 100%; padding: 12px; } .creator-credit-line { gap: 6px 9px; font-size: 12px; } }
+.creator-credit-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 9px; font-size: 11px; }
+.creator-credit strong { font-family: var(--sans); font-size: clamp(16px, 2.4vw, 19px); font-weight: 800; }
+.creator-arrow { color: var(--p-orange); font-size: 20px; }
+.creator-contact { color: var(--p-cream); font-size: 11px; line-height: 1.65; }
+@media (max-width: 599px) { .creator-credit { width: fit-content; padding: 9px 12px; } .creator-credit-line { gap: 5px 8px; font-size: 11px; } }
