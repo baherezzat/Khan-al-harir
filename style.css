@@ -1119,3 +1119,23 @@ html[dir="rtl"] .menu-card-options-badge { right: auto; left: 9px; }
   .cart-actions:has(#checkoutBack[hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cart-actions .button { white-space: normal; padding-inline: 8px; }
 }
+
+/* Approved mobile-only banquet hero and two cuisine tiles. */
+@media (max-width: 899px) {
+ .hero { min-height: 550px; }
+ .hero-image { object-fit: cover; object-position: 52% center; }
+ .hero-content { min-height: 550px; display: flex; flex-direction: column; padding-block: 100px 28px; }
+ .hero-kicker { font-size: 9px; margin-bottom: 12px; }
+ html[lang="ar"] .hero h1, .hero h1 { max-width: none; font-size: 39px; line-height: 1.35; }
+ .hero-bottom { margin-top: auto; gap: 14px; }
+ .hero-bottom > p { font-size: 13px; }
+ .cuisine-gateways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ .cuisine-tile:last-child { display: none; }
+ .cuisine-tile { min-width: 0; min-height: 0; aspect-ratio: 4 / 3; border-inline-end: 1px solid var(--p-cream); }
+ .tile-copy { inset: auto 10px 12px; gap: 4px; }
+ .tile-copy small { font-size: 8px; letter-spacing: 0; }
+ .tile-copy strong { font-size: 25px; line-height: 1.15; letter-spacing: 0; }
+ .tile-copy > span { font-size: 9px; margin-top: 3px; }
+}
+
+@media (max-width:899px) { .hero-scrim { background:linear-gradient(180deg,rgba(8,23,17,.68),rgba(8,23,17,.16) 42%,rgba(8,23,17,.18) 65%,rgba(8,23,17,.9)); } }
