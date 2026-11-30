@@ -12,6 +12,11 @@ const MENU_REFRESH_MIN_GAP_MS = 30 * 1000;
 const MENU_CACHE_KEY = "khan-official-menu-v1";
 const MENU_CACHE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 const MENU_REQUEST_RETRIES = 2;
+// Cloudflare serves the static site; the shared menu and image APIs run on Vercel.
+const menuServiceOrigin = window.location.hostname === "khan-al-harir.egyptfree13.workers.dev"
+  ? "https://khan101.vercel.app"
+  : "";
+const menuBundleUrl = `${menuServiceOrigin}/api/menu`;
 
 let menuCategories = [
   { id: "offers", label: "Offers", ar: "العروض" },
@@ -456,7 +461,7 @@ function enhancedMenuImage(source, mode = "cover") {
   try {
     const url = new URL(source, window.location.href);
     if (url.protocol === "https:" && url.hostname === "dashboard.iconapp.site") {
-      return `/api/menu-image?v=4&mode=${mode}&src=${encodeURIComponent(url.href)}`;
+      return `${menuServiceOrigin}/api/menu-image?v=4&mode=${mode}&src=${encodeURIComponent(url.href)}`;
     }
   } catch {}
   return source;
@@ -589,7 +594,7 @@ async function fetchJSON(url) {
   let lastError;
   for (let attempt = 0; attempt <= MENU_REQUEST_RETRIES; attempt += 1) {
     try {
-      const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(url === "/api/menu" ? 55000 : 12000), headers: { Accept: "application/json" } });
+      const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(url === menuBundleUrl ? 55000 : 12000), headers: { Accept: "application/json" } });
       if (!response.ok) {
         const retryable = response.status === 429 || response.status >= 500;
         if (!retryable || attempt === MENU_REQUEST_RETRIES) throw new Error(`Menu request failed (${response.status})`);
@@ -615,7 +620,7 @@ async function fetchJSON(url) {
 
 async function fetchOfficialMenuBundle(apiBase, branchId) {
   try {
-    const bundle = await fetchJSON("/api/menu");
+    const bundle = await fetchJSON(menuBundleUrl);
     if (Array.isArray(bundle?.categories)) return bundle;
   } catch (_) {
     // Fall back to the official public API if the shared cache is unavailable.

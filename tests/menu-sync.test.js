@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import vm from "node:vm";
 import handler, {fetchMenuBundle} from "../api/menu.js";
+import {createMenuService} from "../lib/menu-service.js";
 
 const source = readFileSync(new URL("../script.js", import.meta.url), "utf8");
 const signatureCode = source.slice(source.indexOf("function officialMenuSignature("), source.indexOf("function updateMenuSourceMessage("));
@@ -81,6 +82,43 @@ test("partial updates preserve the displayed menu and enable the retry notice", 
 test("proxy rejects non-GET requests", async () => {
   const result=response(); await handler({method:"POST"},result);
   assert.equal(result.code,405);
+});
+
+test("a first Cloudflare visit renders the latest complete server copy during a source outage", async () => {
+  const cloudflareHost = "khan-al-harir.egyptfree13.workers.dev";
+  const seed = {
+    fetchedAt: "2026-11-25T10:00:00Z", failedCategoryCount: 0,
+    categories: [{id: 1, title: {en: "Grills"}, products: [{id: 1, title: {en: "Chicken"}, price: 100}]}]
+  };
+  const saved = structuredClone(seed);
+  saved.fetchedAt = "2026-11-30T10:00:00Z";
+  saved.categories[0].products[0].price = 150;
+  const service = createMenuService({
+    seed, freshMs: 0, store: {read: async () => saved, acquire: async () => true, release: async () => {}},
+    fetchSource: async () => { throw new Error("IconApp unavailable"); }
+  });
+  const calls = [];
+  let rendered = false;
+  const globals = {
+    window: {location: {hostname: cloudflareHost}},
+    menuSource: {apiBase: "https://dashboard.iconapp.site/api", branchId: 33},
+    menuRefreshInFlight: false, lastMenuRefreshAt: 0, menuItems: [], menuSyncUnavailable: false,
+    failedCategoryCount: 0, lastMenuSignature: "", officialBranchInfo: null, readOfficialMenuCache: () => null,
+    fetchJSON: async url => { calls.push(url); return service.get(); },
+    applyOfficialBranchInfo() {}, categorySlug: () => "grills",
+    productToMenuItem: product => product, officialMenuSignature: JSON.stringify,
+    applyOfficialMenu(_categories, items) { globals.menuItems = items; },
+    writeOfficialMenuCache() {}, updateMenuSourceMessage() {},
+    renderMenu() { rendered = true; }
+  };
+  const config = source.slice(source.indexOf("const menuServiceOrigin"), source.indexOf("let menuCategories"));
+  const request = source.slice(source.indexOf("async function fetchOfficialMenuBundle("), source.indexOf("const dayLabels"));
+  const render = source.slice(source.indexOf("async function loadOfficialMenu("), source.indexOf("function refreshOfficialMenuIfStale("));
+  await vm.runInNewContext(config + request + render + "; loadOfficialMenu()", globals);
+  assert.deepEqual(calls, ["https://khan101.vercel.app/api/menu"]);
+  assert.equal(globals.menuItems[0].price, 150);
+  assert.equal(globals.menuSyncUnavailable, true);
+  assert.equal(rendered, true);
 });
 
 test('old server backup cannot replace a newer browser menu',async()=>{

@@ -68,6 +68,7 @@ export default async function handler(request, response) {
     return response.status(405).json({ status: false, message: "Method not allowed" });
   }
 
+  response.setHeader("Access-Control-Allow-Origin", "https://khan-al-harir.egyptfree13.workers.dev");
   try {
     const data = await service.get();
     if(process.env.BLOB_READ_WRITE_TOKEN) {
