@@ -1530,16 +1530,21 @@ function createOrderNumber() {
 
 function buildWhatsAppMessage(orderNumber) {
   const data = customerData();
-  const isArabic = currentLanguage === "ar";
+  const isArabic = true;
+  const formatArabicCurrency = amount => `${new Intl.NumberFormat("ar-EG", {maximumFractionDigits: 2}).format(amount)} ج.م`;
+  const payment = data.payment === "Card on collection" ? "فيزا" : "نقدًا";
+  const branch = data.branch === "Banafseg, First Settlement" ? "البنفسج، التجمع الأول" : data.branch;
+  const pickupTime = data.pickupTime
+    .replace("As soon as possible", "في أقرب وقت").replace(/In (30|45|60) minutes/g, "بعد $1 دقيقة")
+    .replace("Cairo time — subject to restaurant confirmation", "بتوقيت القاهرة — بانتظار تأكيد المطعم");
   const lines = cart.map(line => {
     const name = isArabic ? line.arabic : line.name;
     const extras = line.selections.map(selection => isArabic ? selection.labelAr : selection.label).filter(Boolean).join("، ");
-    return `- ${line.quantity} × ${name}${extras ? ` (${extras})` : ""} = ${formatCurrency(line.unitPrice * line.quantity)}${line.note ? `\n  ${isArabic ? "ملاحظة" : "Note"}: ${line.note}` : ""}`;
+    return `- ${line.quantity} × ${name}${extras ? ` (${extras})` : ""} = ${formatArabicCurrency(line.unitPrice * line.quantity)}${line.note ? `\n  ${isArabic ? "ملاحظة" : "Note"}: ${line.note}` : ""}`;
   }).join("\n");
   const address = [data.area, data.street, data.floor && `${isArabic ? "الدور" : "Floor"} ${data.floor}`, data.apartment && `${isArabic ? "شقة" : "Apt"} ${data.apartment}`, data.landmark].filter(Boolean).join("، ");
   const now = new Intl.DateTimeFormat(isArabic ? "ar-EG" : "en-EG", { timeZone: "Africa/Cairo", dateStyle: "medium", timeStyle: "short" }).format(new Date());
-  if (isArabic) return `🔔 طلب جديد #${orderNumber}\n📦 النوع: ${data.fulfilment === "delivery" ? "توصيل 🛵" : "استلام من المطعم 🏪"}\n${data.fulfilment === "delivery" ? `📍 العنوان: ${address}\n${data.map ? `🗺️ الموقع: ${data.map}\n` : ""}🚚 رسوم التوصيل: يؤكدها المطعم\n` : `🏬 الفرع: ${data.branch}\n🕐 وقت الاستلام: ${data.pickupTime}\n`}👤 الاسم: ${data.name}\n📞 الموبايل: ${data.phone}\n🍽️ الطلب:\n${lines}\n${data.orderNote ? `📝 ملاحظات الطلب: ${data.orderNote}\n` : ""}💰 إجمالي الأصناف: ${formatCurrency(cartSubtotal())}\n💳 الدفع: ${data.payment}\n🕐 وقت الطلب: ${now}\n\nيرجى تأكيد الطلب${data.fulfilment === "delivery" ? " ورسوم التوصيل والإجمالي النهائي" : " ووقت الاستلام"}.`;
-  return `🔔 New order #${orderNumber}\n📦 Type: ${data.fulfilment === "delivery" ? "Delivery 🛵" : "Restaurant pickup 🏪"}\n${data.fulfilment === "delivery" ? `📍 Address: ${address}\n${data.map ? `🗺️ Location: ${data.map}\n` : ""}🚚 Delivery fee: restaurant to confirm\n` : `🏬 Branch: ${data.branch}\n🕐 Pickup time: ${data.pickupTime}\n`}👤 Name: ${data.name}\n📞 Mobile: ${data.phone}\n🍽️ Order:\n${lines}\n${data.orderNote ? `📝 Order notes: ${data.orderNote}\n` : ""}💰 Items total: ${formatCurrency(cartSubtotal())}\n💳 Payment: ${data.payment}\n🕐 Ordered: ${now}\n\nPlease confirm the order${data.fulfilment === "delivery" ? ", delivery fee, and final total" : " and pickup time"}.`;
+  return `🔔 طلب جديد #${orderNumber}\n📦 النوع: ${data.fulfilment === "delivery" ? "توصيل 🛵" : "استلام من المطعم 🏪"}\n${data.fulfilment === "delivery" ? `📍 العنوان: ${address}\n${data.map ? `🗺️ الموقع: ${data.map}\n` : ""}🚚 رسوم التوصيل: يؤكدها المطعم\n` : `🏬 الفرع: ${branch}\n🕐 وقت الاستلام: ${pickupTime}\n`}👤 الاسم: ${data.name}\n📞 الموبايل: ${data.phone}\n🍽️ الطلب:\n${lines}\n${data.orderNote ? `📝 ملاحظات الطلب: ${data.orderNote}\n` : ""}💰 إجمالي الأصناف: ${formatArabicCurrency(cartSubtotal())}\n💳 وسيلة الدفع: ${payment}\n🕐 وقت الطلب: ${now}\n\nيرجى تأكيد الطلب${data.fulfilment === "delivery" ? " ورسوم التوصيل والإجمالي النهائي" : " ووقت الاستلام"}.`;
 }
 
 function confirmOrder() {
