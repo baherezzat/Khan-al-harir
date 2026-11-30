@@ -317,6 +317,40 @@ h2 em, h1 em { font-weight: 400; }
   pointer-events: none;
 }
 .hero-content { position: relative; z-index: 2; padding-block: 92px 38px; }
+.hero-live-clock {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(237, 187, 75, .55);
+  border-radius: 999px;
+  padding: 7px 11px;
+  background: rgba(7, 63, 44, .78);
+  box-shadow: 0 8px 28px rgba(8, 23, 17, .2);
+  color: var(--p-paper);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.hero-live-date {
+  overflow: hidden;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hero-live-divider { width: 1px; height: 22px; background: rgba(237, 187, 75, .55); }
+.hero-live-time {
+  color: #f0c45f;
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .035em;
+  line-height: 1;
+  white-space: nowrap;
+}
 .hero-kicker { margin-bottom: 20px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .hero-kicker span { margin-inline: 6px; color: var(--p-orange); }
 .hero h1 {
@@ -824,6 +858,9 @@ html[lang="ar"] .order-thanks h3 { font-family: var(--arabic-serif); }
   .hero-content { padding-block: 112px 44px; }
   .hero h1 { font-size: clamp(6rem, 8.7vw, 9rem); }
   .hero-kicker { font-size: 12px; }
+  .hero-live-clock { gap: 12px; margin-bottom: 18px; padding: 8px 13px; }
+  .hero-live-date { font-size: 11px; }
+  .hero-live-time { font-size: 18px; }
   .hero-bottom { margin-top: 24px; }
   .hero-bottom > p { max-width: 48ch; font-size: 17px; }
   .language-toggle { min-height: 44px; padding-inline: 13px; }
@@ -941,6 +978,8 @@ html[lang="ar"] .contact-details span {
 html[lang="ar"] .hero h1 { max-width: 13ch; }
 html[lang="ar"] .menu-card h3 { font-size: 30px; }
 html[lang="ar"] .order-inner h2 { line-height: .9; }
+html[lang="ar"] .hero-live-date { font-family: var(--arabic-sans); }
+html[lang="ar"] .hero-live-time { letter-spacing: 0; }
 
 html[dir="rtl"] .skip-link { right: 12px; left: auto; }
 html[dir="rtl"] .cuisine-tile { text-align: right; }

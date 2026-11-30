@@ -786,6 +786,36 @@ function preferredLanguage() {
 let currentLanguage = preferredLanguage();
 const staticTextNodes = [];
 
+function updateHeroClock(now = new Date()) {
+  const clock = document.getElementById("heroLiveClock");
+  const dateElement = document.getElementById("heroLiveDate");
+  const timeElement = document.getElementById("heroLiveTime");
+  if (!clock || !dateElement || !timeElement) return;
+
+  const isArabic = currentLanguage === "ar";
+  const locale = isArabic ? "ar-EG" : "en-GB";
+  const dateFormatter = new Intl.DateTimeFormat(locale, {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    timeZone: "Africa/Cairo"
+  });
+  const timeFormatter = new Intl.DateTimeFormat(locale, {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true,
+    timeZone: "Africa/Cairo"
+  });
+
+  dateElement.textContent = dateFormatter.format(now);
+  timeElement.textContent = timeFormatter.format(now);
+  timeElement.dateTime = now.toISOString();
+  clock.setAttribute("aria-label", isArabic
+    ? `توقيت القاهرة: ${dateElement.textContent}، ${timeElement.textContent}`
+    : `Cairo time: ${dateElement.textContent}, ${timeElement.textContent}`);
+}
+
 function currentCategoryLabel(category) {
   return currentLanguage === "ar" ? categoryLabelsAr[category] : categoryLabels[category];
 }
@@ -828,6 +858,7 @@ function setLanguage(language, persist = true) {
     ? "اكتشف منيو خان الحرير الحلبي والسوري الحالي مع الأسعار الرسمية بالجنيه المصري في القاهرة الجديدة."
     : "Explore Khan Al Harir’s current Halaby and Syrian menu with official EGP prices in New Cairo.";
   translateStaticContent(currentLanguage);
+  updateHeroClock();
   document.getElementById("creatorMadeBy").textContent = isArabic ? "تم صنعه بواسطة" : "Created by";
   document.getElementById("creatorContact").textContent = isArabic ? "عاوز موقع لمشروعك؟ تواصل معنا" : "Want a website for your business? Get in touch";
   updateMenuSourceMessage();
@@ -2027,6 +2058,7 @@ if ("IntersectionObserver" in window && !prefersReducedMotion.matches) {
 document.getElementById("year").textContent = new Date().getFullYear();
 initializeStaticTranslations();
 setLanguage(currentLanguage, false);
+window.setInterval(updateHeroClock, 1000);
 loadOfficialMenu();
 window.setInterval(refreshOfficialMenuIfStale, MENU_REFRESH_INTERVAL_MS);
 window.addEventListener("focus", refreshOfficialMenuIfStale);

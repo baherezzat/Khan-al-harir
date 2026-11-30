@@ -12,9 +12,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/hero-banquet-desktop-4k.webp" as="image" media="(min-width: 900px)">
   <link rel="preload" href="assets/hero-banquet-mobile.webp" as="image" media="(max-width: 899px)">
-  <link rel="stylesheet" href="style.css?v=20261130-compact-credit">
+  <link rel="stylesheet" href="style.css?v=20261130-cairo-clock">
   <script src="online-menu.js" defer></script>
-  <script src="script.js?v=20261130-think-ai" defer></script>
+  <script src="script.js?v=20261130-cairo-clock" defer></script>
 </head>
 <body>
   <div id="fb-root"></div>
@@ -80,6 +80,11 @@
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-pattern" aria-hidden="true"></div>
       <div class="hero-content shell">
+        <div class="hero-live-clock" id="heroLiveClock" role="timer" aria-live="off">
+          <span class="hero-live-date" id="heroLiveDate"></span>
+          <span class="hero-live-divider" aria-hidden="true"></span>
+          <time class="hero-live-time" id="heroLiveTime"></time>
+        </div>
         <p class="hero-kicker">Syrian &amp; Middle Eastern cuisine <span>•</span> New Cairo</p>
         <h1 id="heroTitle">Authentic Halaby<br>flavors, <em>made with love.</em></h1>
         <div class="hero-bottom">
