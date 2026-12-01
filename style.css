@@ -318,15 +318,17 @@ h2 em, h1 em { font-weight: 400; }
 }
 .hero-content { position: relative; z-index: 2; padding-block: 92px 38px; }
 .hero-live-clock {
+  position: relative;
+  inset-block-start: -6px;
   display: inline-flex;
   width: fit-content;
   max-width: 100%;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   margin-bottom: 14px;
   border: 1px solid rgba(237, 187, 75, .55);
   border-radius: 999px;
-  padding: 7px 11px;
+  padding: 6px 10px;
   background: rgba(7, 63, 44, .78);
   box-shadow: 0 8px 28px rgba(8, 23, 17, .2);
   color: var(--p-paper);
@@ -341,10 +343,10 @@ h2 em, h1 em { font-weight: 400; }
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.hero-live-divider { width: 1px; height: 22px; background: rgba(237, 187, 75, .55); }
+.hero-live-divider { width: 1px; height: 19px; background: rgba(237, 187, 75, .55); }
 .hero-live-time {
   color: #f0c45f;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: .035em;
@@ -865,9 +867,9 @@ html[lang="ar"] .order-thanks h3 { font-family: var(--arabic-serif); }
   html[lang="en"] .hero h1 { font-size: clamp(5.1rem, 7.4vw, 7.65rem); }
   html[lang="ar"] .hero h1 { font-size: clamp(5.5rem, 8vw, 8.3rem); }
   .hero-kicker { font-size: 12px; }
-  .hero-live-clock { gap: 12px; margin-bottom: 18px; padding: 8px 13px; }
+  .hero-live-clock { gap: 10px; margin-bottom: 18px; padding: 7px 12px; }
   .hero-live-date { font-size: 11px; }
-  .hero-live-time { font-size: 18px; }
+  .hero-live-time { font-size: 16px; }
   .hero-bottom { margin-top: 24px; }
   .hero-bottom > p { max-width: 48ch; font-size: 17px; }
   .language-toggle { min-height: 44px; padding-inline: 13px; }
