@@ -4,6 +4,10 @@ import {createMenuService} from "../lib/menu-service.js";
 import {redisMenuStore} from "../lib/menu-store.js";
 
 const API_BASE = "https://dashboard.iconapp.site/api";
+const CLOUDFLARE_ORIGINS = new Set([
+  "https://khanalharir.online",
+  "https://khan-al-harir.egyptfree13.workers.dev"
+]);
 const BRANCH_ID = 33;
 const REQUEST_RETRIES = 2;
 
@@ -68,7 +72,9 @@ export default async function handler(request, response) {
     return response.status(405).json({ status: false, message: "Method not allowed" });
   }
 
-  response.setHeader("Access-Control-Allow-Origin", "https://khan-al-harir.egyptfree13.workers.dev");
+  const origin = request.headers?.origin;
+  response.setHeader("Vary", "Origin");
+  if (CLOUDFLARE_ORIGINS.has(origin)) response.setHeader("Access-Control-Allow-Origin", origin);
   try {
     const data = await service.get();
     if(process.env.BLOB_READ_WRITE_TOKEN) {

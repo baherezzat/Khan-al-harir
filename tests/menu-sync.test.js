@@ -84,8 +84,7 @@ test("proxy rejects non-GET requests", async () => {
   assert.equal(result.code,405);
 });
 
-test("a first Cloudflare visit renders the latest complete server copy during a source outage", async () => {
-  const cloudflareHost = "khan-al-harir.egyptfree13.workers.dev";
+for (const cloudflareHost of ["khanalharir.online", "khan-al-harir.egyptfree13.workers.dev"]) test(`a first visit to ${cloudflareHost} renders the latest complete server copy during a source outage`, async () => {
   const seed = {
     fetchedAt: "2026-11-25T10:00:00Z", failedCategoryCount: 0,
     categories: [{id: 1, title: {en: "Grills"}, products: [{id: 1, title: {en: "Chicken"}, price: 100}]}]

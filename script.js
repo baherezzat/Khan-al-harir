@@ -13,7 +13,7 @@ const MENU_CACHE_KEY = "khan-official-menu-v1";
 const MENU_CACHE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 const MENU_REQUEST_RETRIES = 2;
 // Cloudflare serves the static site; the shared menu and image APIs run on Vercel.
-const menuServiceOrigin = window.location.hostname === "khan-al-harir.egyptfree13.workers.dev"
+const menuServiceOrigin = ["khanalharir.online", "khan-al-harir.egyptfree13.workers.dev"].includes(window.location.hostname)
   ? "https://khan101.vercel.app"
   : "";
 const menuBundleUrl = `${menuServiceOrigin}/api/menu`;
