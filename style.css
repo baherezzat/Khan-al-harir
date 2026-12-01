@@ -358,8 +358,6 @@ h2 em, h1 em { font-weight: 400; }
 .hero-kicker span { margin-inline: 6px; color: var(--p-orange); }
 .hero h1 {
   max-width: 1100px;
-  margin-block: .68em;
-  transform: scaleY(1.43);
   font-family: var(--serif);
   font-size: clamp(3.35rem, 13.2vw, 7rem);
   font-weight: 400;
@@ -1176,7 +1174,7 @@ html[dir="rtl"] .menu-card-options-badge { right: auto; left: 9px; }
  .hero-content { display: flex; flex-direction: column; padding-block: 100px 84px; }
  .hero-kicker { font-size: 9px; margin-bottom: 12px; }
  html[lang="ar"] .hero h1, .hero h1 { max-width: none; font-size: 39px; line-height: 1.35; }
- html[lang="ar"] .hero h1 { margin-block: .84em; font-size: 36px; }
+ html[lang="ar"] .hero h1 { font-size: 36px; }
  html[lang="en"] .hero h1 { font-size: clamp(2.125rem, 9.35vw, 3rem); line-height: 1.02; }
  .hero-bottom { margin-top: auto; padding-top: 16px; gap: 14px; }
  .hero-bottom > p { font-size: 13px; }
