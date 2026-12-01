@@ -863,11 +863,11 @@ html[lang="ar"] .order-thanks h3 { font-family: var(--arabic-serif); }
   .header-order { display: inline-flex; min-height: 46px; align-items: center; gap: 8px; border: 1px solid currentColor; padding: 10px 16px; font-size: 11px; font-weight: 700; transition: background 180ms ease-out, color 180ms ease-out; }
   .header-order:hover { background: var(--p-orange); color: var(--p-ink); }
   .menu-toggle, .mobile-nav { display: none !important; }
-  .hero-content { padding-block: 112px 44px; }
+  .hero-content { display: flex; flex-direction: column; align-self: stretch; padding-block: 112px 44px; }
   .hero h1 { font-size: clamp(6rem, 8.7vw, 9rem); }
   html[lang="en"] .hero h1 { font-size: clamp(5.1rem, 7.4vw, 7.65rem); }
   html[lang="ar"] .hero h1 { font-size: clamp(5.5rem, 8vw, 8.3rem); }
-  .hero-kicker { font-size: 12px; }
+  .hero-kicker { margin-block-start: auto; font-size: 12px; }
   .hero-live-clock { gap: 10px; margin-bottom: 18px; padding: 7px 12px; }
   .hero-live-date { font-size: 11px; }
   .hero-live-time { font-size: 16px; }
@@ -1171,7 +1171,7 @@ html[dir="rtl"] .menu-card-options-badge { right: auto; left: 9px; }
 
 /* Compact hero typography and cuisine tiles for narrow screens. */
 @media (max-width: 899px) {
- .hero-content { display: flex; flex-direction: column; align-self: stretch; padding-block: 100px 28px; }
+ .hero-content { display: flex; flex-direction: column; align-self: stretch; padding-block: 100px 84px; }
  .hero-kicker { font-size: 9px; margin-bottom: 12px; }
  html[lang="ar"] .hero h1, .hero h1 { max-width: none; font-size: 39px; line-height: 1.35; }
  html[lang="ar"] .hero h1 { font-size: 36px; }
