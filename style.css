@@ -358,6 +358,7 @@ h2 em, h1 em { font-weight: 400; }
 .hero-kicker span { margin-inline: 6px; color: var(--p-orange); }
 .hero h1 {
   max-width: 1100px;
+  transform: scaleY(1.1);
   font-family: var(--serif);
   font-size: clamp(3.35rem, 13.2vw, 7rem);
   font-weight: 400;
