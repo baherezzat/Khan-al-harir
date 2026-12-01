@@ -2027,15 +2027,6 @@ function updateHeader() {
 window.addEventListener("scroll", updateHeader, { passive: true });
 updateHeader();
 
-const heroMenuLink = document.querySelector(".hero-actions a");
-const floatingMenuLink = document.querySelector(".floating-order");
-if (heroMenuLink && floatingMenuLink && "IntersectionObserver" in window) {
-  const heroMenuObserver = new IntersectionObserver(([entry]) => {
-    floatingMenuLink.hidden = entry.isIntersecting && entry.intersectionRatio >= 0.5;
-  }, { threshold: 0.5 });
-  heroMenuObserver.observe(heroMenuLink);
-}
-
 const navSections = [...document.querySelectorAll("#menu, #about, #gallery, #contact")];
 if ("IntersectionObserver" in window) {
   const sectionObserver = new IntersectionObserver(entries => {
