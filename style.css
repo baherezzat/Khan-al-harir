@@ -1222,7 +1222,7 @@ html[dir="rtl"] .menu-card-options-badge { right: auto; left: 9px; }
   html[lang="ar"] .hero h1 {
     font-family: "Noto Naskh Arabic Variable", var(--arabic-serif);
     font-weight: 460;
-    transform: translateY(-4px) scaleX(1.21275);
+    transform: translateY(-4px) scaleX(1.334025);
     transform-origin: right center;
   }
 
