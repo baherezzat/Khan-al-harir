@@ -1212,7 +1212,7 @@ html[dir="rtl"] .menu-card-options-badge { right: auto; left: 9px; }
   }
 
   html[lang="ar"] .hero h1 {
-    transform: scaleX(1.1);
+    transform: translateY(-4px) scaleX(1.155);
     transform-origin: right center;
   }
 
