@@ -1203,18 +1203,10 @@ html[dir="rtl"] .menu-card-options-badge { right: auto; left: 9px; }
   .cuisine-gateways .cuisine-tile { border: 0; margin: 0; border-radius: 0; }
 }
 
-/* Keep a narrow preview of the three cuisine photos below the Arabic hero. */
-html[lang="ar"] .hero {
-  --cuisine-preview: clamp(16px, 3svh, 26px);
-  min-height: calc(100svh - var(--cuisine-preview));
-}
-
-html[lang="ar"] .cuisine-gateways .reveal-prep {
-  opacity: 1;
-  transform: none;
-}
-
+/* Preview the three cuisine photos under the Arabic hero on desktop. */
 @media (min-width: 900px) {
+  html[lang="ar"] .hero { min-height: calc(100svh - clamp(16px, 3svh, 26px)); }
+
   html[lang="ar"] .hero-content {
     padding-block: 104px clamp(18px, 3svh, 30px);
   }
@@ -1225,19 +1217,11 @@ html[lang="ar"] .cuisine-gateways .reveal-prep {
 
   html[lang="ar"] .hero-kicker { margin-bottom: 14px; }
   html[lang="ar"] .hero-bottom { margin-top: 16px; }
-}
 
-@media (max-width: 899px) {
-  html[lang="ar"] .hero-content {
-    min-height: calc(100svh - var(--cuisine-preview));
-    padding-block: calc(var(--header-height) + 14px) clamp(14px, 3svh, 24px);
+  html[lang="ar"] .cuisine-gateways .reveal-prep {
+    opacity: 1;
+    transform: none;
   }
-
-  html[lang="ar"] .cuisine-gateways { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  html[lang="ar"] .cuisine-tile:last-child { display: block; grid-column: auto; }
-  html[lang="ar"] .cuisine-tile { aspect-ratio: 1; }
-  html[lang="ar"] .tile-copy { inset: auto 6px 8px; gap: 3px; }
-  html[lang="ar"] .tile-copy strong { font-size: clamp(16px, 4.8vw, 25px); }
 }
 
 /* A clear, touch-friendly credit linking to the website creator. */
