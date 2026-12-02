@@ -1036,9 +1036,14 @@ html[dir="rtl"] .menu-card-options-badge { right: auto; left: 9px; }
 }
 
 @media (max-width: 899px), (pointer: coarse) {
-  .item-note textarea, .order-note textarea, .checkout-fields input, .checkout-fields select {
-    min-width: 0;
-    font-size: 16px;
+  /* Keep editable fields at a readable size without triggering iOS focus zoom. */
+  :root :is(input, textarea, select, [contenteditable]):not(:where(
+    [type="button"], [type="checkbox"], [type="color"], [type="file"],
+    [type="hidden"], [type="image"], [type="radio"], [type="range"],
+    [type="reset"], [type="submit"], [contenteditable="false"]
+  )) {
+    min-inline-size: 0;
+    font-size: max(16px, 1rem);
   }
 }
 
