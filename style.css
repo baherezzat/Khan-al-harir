@@ -1211,6 +1211,11 @@ html[dir="rtl"] .menu-card-options-badge { right: auto; left: 9px; }
     padding-block: 104px clamp(18px, 3svh, 30px);
   }
 
+  html[lang="ar"] .hero h1 {
+    transform: scaleX(1.1);
+    transform-origin: right center;
+  }
+
   html[lang="ar"] .hero-kicker { margin-bottom: 14px; }
   html[lang="ar"] .hero-bottom { margin-top: 16px; }
 
