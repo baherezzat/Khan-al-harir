@@ -1223,6 +1223,7 @@ html[dir="rtl"] .menu-card-options-badge { right: auto; left: 9px; }
     font-family: "Noto Naskh Arabic Variable", var(--arabic-serif);
     font-weight: 400;
     font-size: calc(clamp(6rem, 8.7vw, 9rem) - 2px);
+    filter: url(#hero-title-lighten);
     transform: translateY(-6px) scaleX(1.334025);
     transform-origin: right center;
   }
