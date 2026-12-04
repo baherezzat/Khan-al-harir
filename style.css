@@ -1205,27 +1205,10 @@ html[dir="rtl"] .menu-card-options-badge { right: auto; left: 9px; }
 
 /* Preview the three cuisine photos under the Arabic hero on desktop. */
 @media (min-width: 900px) {
-  @font-face {
-    font-family: "Noto Naskh Arabic Variable";
-    font-style: normal;
-    font-weight: 400 700;
-    font-display: swap;
-    src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-naskh-arabic:vf@5.3.0/arabic-wght-normal.woff2") format("woff2");
-  }
-
   html[lang="ar"] .hero { min-height: calc(100svh - clamp(16px, 3svh, 26px)); }
 
   html[lang="ar"] .hero-content {
     padding-block: 104px clamp(18px, 3svh, 30px);
-  }
-
-  html[lang="ar"] .hero h1 {
-    font-family: "Noto Naskh Arabic Variable", var(--arabic-serif);
-    font-weight: 400;
-    font-size: calc(clamp(6rem, 8.7vw, 9rem) - 2px);
-    filter: url(#hero-title-lighten);
-    transform: translateY(-6px) scaleX(1.334025);
-    transform-origin: right center;
   }
 
   html[lang="ar"] .hero-kicker { margin-bottom: 14px; }
