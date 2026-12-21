@@ -1,45 +1,40 @@
-import crypto from "node:crypto";
+// WhatsApp Cloud API webhook (ported from the Vercel function to the Worker).
+// Secrets come from Worker secrets/vars (env), set with `wrangler secret put`.
+import { getMenu } from "./menu.js";
 
-export const config = { api: { bodyParser: false } };
-
-const MENU_API = "https://dashboard.iconapp.site/api";
-const BRANCH_ID = 33;
 const MENU_URL = "https://qr.iconapp.site/IS.ZCTpt";
-const WEBSITE_URL = "https://khan101.vercel.app/";
-const WEBSITE_MENU_URL = "https://khan101.vercel.app/#menu";
+const WEBSITE_URL = "https://khanalharir.online/";
+const WEBSITE_MENU_URL = "https://khanalharir.online/#menu";
 const BOT_NAME = "Khan Al Harir Service";
 const SOCIAL_LINKS = {
   facebook: "https://www.facebook.com/khan.alharir.restaurant",
   instagram: "https://www.instagram.com/khan.alharir.restaurant/",
   tiktok: "https://www.tiktok.com/@khan.alharir.restaurant"
 };
-const CACHE_TTL_MS = 15 * 60 * 1000;
-
-let menuCache = { expiresAt: 0, value: null };
+let env = {};
 
 function required(name) {
-  const value = process.env[name];
+  const value = env[name];
   if (!value) throw new Error(`Missing required environment variable: ${name}`);
   return value;
 }
 
-async function readRawBody(request) {
-  const chunks = [];
-  for await (const chunk of request) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
-  return Buffer.concat(chunks);
-}
-
 function safeEqual(left, right) {
-  const a = Buffer.from(String(left));
-  const b = Buffer.from(String(right));
-  return a.length === b.length && crypto.timingSafeEqual(a, b);
+  const a = new TextEncoder().encode(String(left));
+  const b = new TextEncoder().encode(String(right));
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i += 1) diff |= a[i] ^ b[i];
+  return diff === 0;
 }
 
-function verifyMetaSignature(rawBody, signature) {
+async function verifyMetaSignature(rawBody, signature) {
   const appSecret = required("WHATSAPP_APP_SECRET");
   if (!signature?.startsWith("sha256=")) return false;
-  const expected = `sha256=${crypto.createHmac("sha256", appSecret).update(rawBody).digest("hex")}`;
-  return safeEqual(expected, signature);
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(appSecret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const digest = new Uint8Array(await crypto.subtle.sign("HMAC", key, rawBody));
+  const hex = [...digest].map(byte => byte.toString(16).padStart(2, "0")).join("");
+  return safeEqual(`sha256=${hex}`, signature);
 }
 
 function asPrice(value) {
@@ -63,17 +58,6 @@ function normalize(value) {
 
 function isArabic(text) {
   return /[\u0600-\u06ff]/.test(text);
-}
-
-async function fetchMenuJSON(url) {
-  const response = await fetch(url, {
-    headers: { Accept: "application/json" },
-    signal: AbortSignal.timeout(6000)
-  });
-  if (!response.ok) throw new Error(`Menu request failed (${response.status})`);
-  const payload = await response.json();
-  if (!payload?.status) throw new Error(payload?.msg || "Official menu response failed");
-  return payload.data;
 }
 
 function productToItem(product, category) {
@@ -102,18 +86,14 @@ function productToItem(product, category) {
   };
 }
 
-async function loadOfficialMenu() {
-  if (menuCache.value && Date.now() < menuCache.expiresAt) return menuCache.value;
-  const categories = await fetchMenuJSON(`${MENU_API}/branches/${BRANCH_ID}/categories`);
-  const results = await Promise.allSettled(categories.map(async category => {
-    const data = await fetchMenuJSON(`${MENU_API}/branches/${BRANCH_ID}/categories/${category.id}/products`);
-    return (data.products || []).map(product => productToItem(product, category));
-  }));
-  const items = results.flatMap(result => result.status === "fulfilled" ? result.value : []);
+// Uses the same saved menu as the website, so the bot never waits on ~35
+// source requests per message.
+async function loadOfficialMenu(ctx, origin) {
+  const bundle = await getMenu(env, ctx, origin);
+  const categories = bundle.categories || [];
+  const items = categories.flatMap(category => (category.products || []).map(product => productToItem(product, category)));
   if (!items.length) throw new Error("Official menu returned no products");
-  const value = { categories, items };
-  menuCache = { value, expiresAt: Date.now() + CACHE_TTL_MS };
-  return value;
+  return { categories, items };
 }
 
 function priceText(item, arabic) {
@@ -251,17 +231,17 @@ function extractOutputText(response) {
 }
 
 async function createAIAnswer(question, menu) {
-  if (!process.env.OPENAI_API_KEY) return fallbackAnswer(question, menu);
+  if (!env.OPENAI_API_KEY) return fallbackAnswer(question, menu);
   const context = selectContext(menu, question);
   const instructions = `You are Khan Al Harir's WhatsApp restaurant assistant. Reply in the same language as the customer (Arabic or English), in a warm concise WhatsApp style. Answer only about Khan Al Harir, its restaurant details, and the supplied official menu context. Never invent dishes, prices, availability, opening hours, ingredients, allergens, or nutrition. The restaurant has not published official calorie data; do not mention calories unless the customer asks, then say the information is unavailable and do not estimate. Whenever the customer asks about a specific menu item, include its verified current price. Treat EGP prices as current only when supplied below. If asked for social media, send the requested direct link: Facebook ${SOCIAL_LINKS.facebook}, Instagram ${SOCIAL_LINKS.instagram}, TikTok ${SOCIAL_LINKS.tiktok}. If a fact is missing, say it is not officially available and offer hotline 19443. Do not claim an order or reservation was completed. Website: ${WEBSITE_URL} Official menu: ${MENU_URL}. Address: Mall 24, Banafseg Service Area, Villa 10, Dr. Ahmed Okasha Street, First Settlement, New Cairo. Delivery hotline: 19443. Branch phone: +20 105 071 4404. Relevant live official menu data:\n${context || "No matching menu items were found."}`;
   const response = await fetch("https://api.openai.com/v1/responses", {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
+      Authorization: `Bearer ${env.OPENAI_API_KEY}`,
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      model: process.env.OPENAI_MODEL || "gpt-6-luna",
+      model: env.OPENAI_MODEL || "gpt-6-luna",
       instructions: `Your name is ${BOT_NAME}. Only answer questions related to Khan Al Harir. The chatbot is available 24/7. If asked about restaurant opening hours, say the restaurant closes at 3:00 AM. The restaurant opening time is not currently confirmed, so offer 19443 to verify it and never guess. Clearly distinguish chatbot availability from restaurant hours.\n${instructions}`,
       input: question,
       max_output_tokens: 350,
@@ -322,44 +302,35 @@ async function sendWelcomeMenu(to) {
   return sendWhatsAppText(to, WEBSITE_MENU_URL);
 }
 
-export default async function handler(request, response) {
+export async function handleWhatsApp(request, workerEnv, ctx) {
+  env = workerEnv;
+  const url = new URL(request.url);
   if (request.method === "GET") {
-    if (!process.env.WHATSAPP_VERIFY_TOKEN) {
-      response.status(503).json({ error: "WhatsApp bot is not configured" });
-      return;
-    }
-    const mode = request.query?.["hub.mode"];
-    const token = request.query?.["hub.verify_token"];
-    const challenge = request.query?.["hub.challenge"];
+    if (!env.WHATSAPP_VERIFY_TOKEN) return Response.json({ error: "WhatsApp bot is not configured" }, { status: 503 });
+    const mode = url.searchParams.get("hub.mode");
+    const token = url.searchParams.get("hub.verify_token");
+    const challenge = url.searchParams.get("hub.challenge") || "";
     if (mode === "subscribe" && safeEqual(token || "", required("WHATSAPP_VERIFY_TOKEN"))) {
-      response.status(200).send(challenge);
-      return;
+      return new Response(challenge, { status: 200 });
     }
-    response.status(403).json({ error: "Webhook verification failed" });
-    return;
+    return Response.json({ error: "Webhook verification failed" }, { status: 403 });
   }
 
   if (request.method !== "POST") {
-    response.setHeader("Allow", "GET, POST");
-    response.status(405).json({ error: "Method not allowed" });
-    return;
+    return Response.json({ error: "Method not allowed" }, { status: 405, headers: { Allow: "GET, POST" } });
   }
 
   try {
-    const rawBody = await readRawBody(request);
-    if (!verifyMetaSignature(rawBody, request.headers["x-hub-signature-256"])) {
-      response.status(401).json({ error: "Invalid webhook signature" });
-      return;
+    const rawBody = new Uint8Array(await request.arrayBuffer());
+    if (!(await verifyMetaSignature(rawBody, request.headers.get("x-hub-signature-256")))) {
+      return Response.json({ error: "Invalid webhook signature" }, { status: 401 });
     }
-    const payload = JSON.parse(rawBody.toString("utf8"));
+    const payload = JSON.parse(new TextDecoder().decode(rawBody));
     const messages = (payload.entry || []).flatMap(entry =>
       (entry.changes || []).flatMap(change => change.value?.messages || [])
     );
     const textMessages = messages.filter(message => message.type === "text" && message.text?.body).slice(0, 1);
-    if (!textMessages.length) {
-      response.status(200).json({ received: true });
-      return;
-    }
+    if (!textMessages.length) return Response.json({ received: true });
     for (const message of textMessages) {
       const question = message.text.body.trim().slice(0, 1200);
       const arabic = isArabic(question);
@@ -373,7 +344,7 @@ export default async function handler(request, response) {
         continue;
       }
 
-      const menu = await loadOfficialMenu();
+      const menu = await loadOfficialMenu(ctx, url.origin);
       const offerImages = offerImagesForQuestion(menu, question);
       for (const item of offerImages) {
         try {
@@ -392,10 +363,10 @@ export default async function handler(request, response) {
       }
       await sendWhatsAppText(message.from, answer);
     }
-    response.status(200).json({ received: true });
+    return Response.json({ received: true });
   } catch (error) {
     console.error("WhatsApp webhook failed", error);
-    response.status(500).json({ error: "Webhook processing failed" });
+    return Response.json({ error: "Webhook processing failed" }, { status: 500 });
   }
 }
 

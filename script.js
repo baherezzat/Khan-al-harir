@@ -13,10 +13,8 @@ const MENU_CACHE_KEY = "khan-official-menu-v1";
 const QUICK_MENU_URL = "data/menu-quick-view.json";
 const MENU_CACHE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 const MENU_REQUEST_RETRIES = 2;
-// Cloudflare serves the static site; the shared menu and image APIs run on Vercel.
-const menuServiceOrigin = ["khanalharir.online", "khan-al-harir.egyptfree13.workers.dev"].includes(window.location.hostname)
-  ? "https://khan101.vercel.app"
-  : "";
+// The Cloudflare Worker serves the site and the menu/image APIs from the same origin.
+const menuServiceOrigin = "";
 const menuBundleUrl = `${menuServiceOrigin}/api/menu`;
 
 let menuCategories = [
@@ -626,8 +624,10 @@ async function fetchOfficialMenuBundle(apiBase, branchId) {
   try {
     const bundle = await fetchJSON(menuBundleUrl);
     if (Array.isArray(bundle?.categories)) return bundle;
-  } catch (_) {
-    // Fall back to the official public API if the shared cache is unavailable.
+  } catch (error) {
+    // With a saved menu on screen, never fan out ~35 browser requests to the
+    // official API: it rate-limits (429) and the whole refresh fails anyway.
+    if (menuItems.length) throw error;
   }
 
   const [categories, branch] = await Promise.all([
@@ -693,8 +693,22 @@ function applyOfficialBranchInfo(branch) {
   renderOfficialHours();
 }
 
+function showMenuSnapshot(snapshot, preserveView = false) {
+  if (menuItems.length || !snapshot) return false;
+  applyOfficialMenu(snapshot.categories, snapshot.items, { preserveView });
+  applyOfficialBranchInfo(snapshot.branch);
+  if (snapshot.isQuickSnapshot) menuSyncUnavailable = true;
+  updateMenuSourceMessage();
+  renderMenu();
+  return true;
+}
+
 async function loadOfficialMenu({ preserveView = false, initialSnapshot = null } = {}) {
-  if (menuRefreshInFlight) return;
+  if (menuRefreshInFlight) {
+    // Another refresh is already running: still show the saved menu right away.
+    showMenuSnapshot(initialSnapshot);
+    return;
+  }
   const { apiBase, branchId } = menuSource;
   if (!apiBase || !branchId) {
     menuLoadState = "error";
@@ -706,14 +720,7 @@ async function loadOfficialMenu({ preserveView = false, initialSnapshot = null }
   menuRefreshInFlight = true;
   lastMenuRefreshAt = Date.now();
   const cachedMenu = initialSnapshot || readOfficialMenuCache();
-  if (!menuItems.length && cachedMenu) {
-    applyOfficialMenu(cachedMenu.categories, cachedMenu.items, { preserveView });
-    applyOfficialBranchInfo(cachedMenu.branch);
-    if (cachedMenu.isQuickSnapshot) menuSyncUnavailable = true;
-    updateMenuSourceMessage();
-    renderMenu();
-    preserveView = true;
-  }
+  if (showMenuSnapshot(cachedMenu, preserveView)) preserveView = true;
   try {
     const bundle = await fetchOfficialMenuBundle(apiBase, branchId);
     if (bundle.stale && menuItems.length && (!cachedMenu || (Date.parse(cachedMenu.sourceFetchedAt || "") || cachedMenu.savedAt || 0) > Date.parse(bundle.fetchedAt))) {
@@ -779,10 +786,13 @@ async function loadOfficialMenu({ preserveView = false, initialSnapshot = null }
 }
 
 async function startMenu() {
+  // Claim the refresh window first, so a focus/visibility event fired while the
+  // saved menu downloads cannot start a second refresh that skips it.
+  lastMenuRefreshAt = Date.now();
   let initialSnapshot = readOfficialMenuCache();
   if (!initialSnapshot) {
     try {
-      const response = await fetch(QUICK_MENU_URL, { signal: AbortSignal.timeout(4500) });
+      const response = await fetch(QUICK_MENU_URL, { signal: AbortSignal.timeout(15000) });
       if (!response.ok) throw new Error("Quick menu unavailable");
       const saved = await response.json();
       if (!Number.isFinite(Date.parse(saved.sourceFetchedAt)) ||
@@ -791,7 +801,7 @@ async function startMenu() {
       initialSnapshot = {
         ...saved,
         isQuickSnapshot: true,
-        items: saved.items.map(item => ({ ...item, image: item.originalImage || "assets/image-fallback.svg" }))
+        items: saved.items.map(item => ({ ...item, image: enhancedMenuImage(item.originalImage) }))
       };
     } catch {
       // A failed snapshot request must not prevent the official menu from loading.

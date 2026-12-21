@@ -1,0 +1,19 @@
+# Only the public website is uploaded as static assets.
+.git
+.gitignore
+.assetsignore
+.env*
+.wrangler
+.claude
+node_modules
+api
+lib
+tests
+docs
+worker
+package.json
+package-lock.json
+wrangler.jsonc
+vercel.json
+*.md
+.dev.vars

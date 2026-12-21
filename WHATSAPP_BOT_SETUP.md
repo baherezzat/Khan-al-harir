@@ -2,11 +2,13 @@
 
 The server endpoint is:
 
-`https://khan101.vercel.app/api/whatsapp`
+`https://khanalharir.online/api/whatsapp`
 
-## 1. Add protected Vercel environment variables
+It runs in the `khan-al-harir` Cloudflare Worker (`worker/whatsapp.js`).
 
-In the Vercel project, open **Settings → Environment Variables** and add these values for Production:
+## 1. Add the Worker secrets
+
+From the project folder, run `npx wrangler secret put NAME` once for each value below and paste the value when asked:
 
 - `WHATSAPP_ACCESS_TOKEN` — a permanent Meta system-user token with WhatsApp messaging access.
 - `WHATSAPP_PHONE_NUMBER_ID` — the Phone Number ID shown in the Meta WhatsApp API setup page.
@@ -18,15 +20,15 @@ In the Vercel project, open **Settings → Environment Variables** and add these
 
 Never put these values in GitHub, website JavaScript, screenshots, or chat messages.
 
-## 2. Redeploy
+## 2. Deploy
 
-Redeploy the latest `main` deployment after saving the environment variables.
+Secrets take effect immediately. After code changes, run `npm run deploy`.
 
 ## 3. Connect the Meta webhook
 
 In the Meta app dashboard, open **WhatsApp → Configuration**:
 
-1. Set the callback URL to `https://khan101.vercel.app/api/whatsapp`.
+1. Set the callback URL to `https://khanalharir.online/api/whatsapp`.
 2. Enter the same value used for `WHATSAPP_VERIFY_TOKEN`.
 3. Verify and save the webhook.
 4. Subscribe the WhatsApp Business Account to the `messages` webhook field.
