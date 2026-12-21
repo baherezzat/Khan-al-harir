@@ -147,6 +147,20 @@ function offerImagesForQuestion(menu, question) {
   }).slice(0, 1);
 }
 
+// Orders placed on the website arrive as a WhatsApp message to this same
+// number, built by buildWhatsAppMessage() in script.js. They start with
+// "🔔 طلب جديد #<order number>". Returns the order number, or null.
+export function websiteOrderNumber(text) {
+  const match = String(text || "").match(/^\s*(?:🔔\s*)?طلب جديد\s*#\s*([A-Za-z0-9]{4,20})\b/u);
+  return match ? match[1] : null;
+}
+
+// A short receipt instead of a menu/AI answer: the restaurant team still
+// confirms the order, fees and timing themselves.
+export function orderReceivedReply(orderNumber) {
+  return `شكرًا لطلبك من خان الحرير 🌿\nوصلنا طلبك رقم #${orderNumber}، وفريق المطعم هيراجعه ويتواصل معاك لتأكيده في أقرب وقت.\nللاستفسار: 19443`;
+}
+
 function shouldSendMenuWelcome(question) {
   const text = normalize(question);
   return /^(hi|hello|hey|start|menu|full menu|مرحبا|اهلا|اهلين|هاي|السلام عليكم|منيو|المنيو|القائمه|القائمة)$/.test(text);
@@ -332,6 +346,11 @@ export async function handleWhatsApp(request, workerEnv, ctx) {
     const textMessages = messages.filter(message => message.type === "text" && message.text?.body).slice(0, 1);
     if (!textMessages.length) return Response.json({ received: true });
     for (const message of textMessages) {
+      const orderNumber = websiteOrderNumber(message.text.body);
+      if (orderNumber) {
+        await sendWhatsAppText(message.from, orderReceivedReply(orderNumber));
+        continue;
+      }
       const question = message.text.body.trim().slice(0, 1200);
       const arabic = isArabic(question);
       if (shouldSendMenuWelcome(question)) {
