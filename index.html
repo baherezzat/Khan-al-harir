@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#073f2c">
-  <meta name="description" content="Explore Khan Al Harir’s current Halaby and Syrian menu with official EGP prices in New Cairo.">
-  <title>Khan Al Harir خان الحرير | Syrian Restaurant in New Cairo</title>
+  <meta name="description" content="اكتشف منيو خان الحرير الحلبي والسوري الحالي مع الأسعار الرسمية بالجنيه المصري في القاهرة الجديدة.">
+  <title>خان الحرير | مطعم سوري في القاهرة الجديدة</title>
   <link rel="icon" href="assets/khan-logo.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,16 +14,16 @@
   <link rel="preload" href="assets/hero-banquet-mobile.webp" as="image" media="(max-width: 899px)" fetchpriority="high">
   <link rel="stylesheet" href="style.css?v=20261204-arabic-title-approved">
   <script src="online-menu.js" defer></script>
-  <script src="script.js?v=cf-menu-2" defer></script>
+  <script src="script.js?v=ar-html-1" defer></script>
 </head>
 <body>
   <div id="fb-root"></div>
-  <a class="skip-link" href="#main">Skip to main content</a>
+  <a class="skip-link" href="#main">انتقل إلى المحتوى الرئيسي</a>
 
   <header class="site-header" id="siteHeader">
     <div class="header-mask" aria-hidden="true"></div>
     <div class="header-inner">
-      <a class="brand" href="#home" aria-label="Khan Al Harir, back to home">
+      <a class="brand" href="#home" aria-label="خان الحرير، العودة إلى الرئيسية" data-i18n-aria-label="Khan Al Harir, back to home">
         <img src="assets/khan-logo.webp" alt="" width="48" height="48">
         <span class="brand-copy">
           <strong>Khan Al Harir</strong>
@@ -31,15 +31,15 @@
         </span>
       </a>
 
-      <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="#menu">Menu</a>
-        <a href="#about">About</a>
-        <a href="#gallery">Latest videos</a>
-        <a href="#contact">Contact</a>
+      <nav class="desktop-nav" aria-label="التنقل الرئيسي" data-i18n-aria-label="Main navigation">
+        <a data-i18n-en="Menu" href="#menu">المنيو</a>
+        <a href="#about">عن المطعم</a>
+        <a href="#gallery">أحدث الفيديوهات</a>
+        <a href="#contact">تواصل معنا</a>
       </nav>
 
       <a class="header-order" href="#menu">
-        View the menu
+        شاهد المنيو
         <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>
       </a>
 
@@ -49,24 +49,24 @@
         <strong id="cartCount" aria-live="polite">0</strong>
       </button>
 
-      <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch to Arabic" aria-pressed="false">
-        <span class="language-toggle-icon" aria-hidden="true">ع</span>
-        <span class="language-toggle-label">العربية</span>
+      <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch to English" aria-pressed="true">
+        <span class="language-toggle-icon" aria-hidden="true">EN</span>
+        <span class="language-toggle-label">English</span>
       </button>
 
-      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open navigation">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="فتح قائمة التنقل" data-i18n-aria-label="Open navigation">
         <span></span><span></span>
       </button>
     </div>
 
-    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
+    <nav class="mobile-nav" id="mobileNav" aria-label="التنقل على الهاتف" data-i18n-aria-label="Mobile navigation" hidden>
       <div class="mobile-nav-links">
-        <a href="#menu">Menu <span>Explore the dishes</span></a>
-        <a href="#about">About <span>Our table in New Cairo</span></a>
-        <a href="#gallery">Latest videos <span>A feast for the eyes</span></a>
-        <a href="#contact">Contact <span>Find the Banafseg branch</span></a>
+        <a data-i18n-en="Menu" href="#menu">المنيو <span>اكتشف أطباقنا</span></a>
+        <a href="#about">عن المطعم <span>سفرتنا في القاهرة الجديدة</span></a>
+        <a href="#gallery">أحدث الفيديوهات <span>وليمة تسرّ العين</span></a>
+        <a href="#contact">تواصل معنا <span>اعثر على فرع البنفسج</span></a>
       </div>
-      <a class="button button-orange" href="#menu">View the menu</a>
+      <a class="button button-orange" href="#menu">شاهد المنيو</a>
       <p lang="ar" dir="rtl">خان الحرير — ضيافة الأكل السوري</p>
     </nav>
   </header>
@@ -85,13 +85,13 @@
           <span class="hero-live-divider" aria-hidden="true"></span>
           <time class="hero-live-time" id="heroLiveTime"></time>
         </div>
-        <p class="hero-kicker">Syrian &amp; Middle Eastern cuisine <span>•</span> New Cairo</p>
-        <h1 id="heroTitle">Authentic Halaby<br> flavors, <em>made with love.</em></h1>
+        <p class="hero-kicker">مطبخ سوري وشرق أوسطي <span>•</span> القاهرة الجديدة</p>
+        <h1 id="heroTitle">نكهات أصيلة<br> بطابع حلبي، <em>محضّرة بحب.</em></h1>
         <div class="hero-bottom">
-          <p>From shawarma and charcoal grills to mezze and kunafa—there is always room for one more at the table.</p>
+          <p>من الشاورما والمشاوي على الفحم إلى المقبلات والكنافة—دائمًا هناك مكان لشخص آخر على السفرة.</p>
           <div class="hero-actions">
             <a class="button button-orange" href="#menu">
-              View the menu
+              شاهد المنيو
               <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>
             </a>
           </div>
@@ -100,21 +100,21 @@
       <div class="hero-arabic" lang="ar" dir="rtl" aria-hidden="true">خان الحرير</div>
     </section>
 
-    <section class="cuisine-gateways" aria-label="Explore the menu by cuisine">
+    <section class="cuisine-gateways" aria-label="استكشف المنيو حسب نوع المطبخ" data-i18n-aria-label="Explore the menu by cuisine">
       <button class="cuisine-tile" type="button" data-category-link="meat-grills">
         <img src="assets/cuisine-grills-960.webp" alt="Syrian mixed charcoal grill with lamb chops, kebab, kofta, shish tawook, vegetables, and flatbread" width="960" height="540" loading="lazy" decoding="async">
         <span class="tile-scrim" aria-hidden="true"></span>
-        <span class="tile-copy"><small>From the coals</small><strong>Charcoal &amp; grills</strong><span>Explore the grill ↗</span></span>
+        <span class="tile-copy"><small>من على الفحم</small><strong>الفحم والمشاوي</strong><span>اكتشف المشاوي ↗</span></span>
       </button>
       <button class="cuisine-tile" type="button" data-category-link="appetizers">
         <img src="assets/cuisine-mezze-960.webp" alt="Syrian mezze spread with hummus, muhammara, baba ganoush, tabbouleh, kibbeh, falafel, grape leaves, and bread" width="960" height="540" loading="lazy" decoding="async">
         <span class="tile-scrim" aria-hidden="true"></span>
-        <span class="tile-copy"><small>Made for sharing</small><strong>Mezze</strong><span>Start with a small plate ↗</span></span>
+        <span class="tile-copy"><small>معدّة للمشاركة</small><strong>مقبلات</strong><span>ابدأ بطبق صغير ↗</span></span>
       </button>
       <a class="cuisine-tile" href="#about">
         <img src="assets/cuisine-kitchen-3840.webp" alt="Chef finishing a Syrian mixed grill platter in a warm open kitchen" width="3840" height="2160" loading="lazy">
         <span class="tile-scrim" aria-hidden="true"></span>
-        <span class="tile-copy"><small>Behind every plate</small><strong>Syrian kitchen</strong><span>See how we cook ↗</span></span>
+        <span class="tile-copy"><small>خلف كل طبق</small><strong>المطبخ السوري</strong><span>شاهد كيف نطبخ ↗</span></span>
       </a>
     </section>
 
@@ -122,11 +122,11 @@
       <div class="shell">
         <div class="section-heading menu-heading">
           <div>
-            <p class="eyebrow">The menu <span lang="ar" dir="rtl">المنيو</span></p>
-            <h2 id="menuTitle">Come hungry.<br><em>Leave happy.</em></h2>
+            <p data-i18n-en="The menu" class="eyebrow">المنيو <span lang="ar" dir="rtl">المنيو</span></p>
+            <h2 id="menuTitle">تعال جائعًا.<br><em>وارحل سعيدًا.</em></h2>
           </div>
           <div class="menu-intro">
-            <p>A love letter to Halaby food—charcoal grills, fragrant spices, warm bread, generous mezze, and recipes made to bring people together.</p>
+            <p>رسالة حب إلى المطبخ الحلبي؛ مشاوي على الفحم، وتوابل عطرة، وخبز دافئ، ومقبلات سخية، ووصفات تجمع الأحبة حول السفرة.</p>
             <p class="menu-source" id="menuSource">Halaby cuisine is a story of timeless flavors and generous tables that bring loved ones together.</p>
           </div>
         </div>
@@ -135,15 +135,15 @@
         <div class="menu-tools">
           <label class="search-box" for="menuSearch">
             <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
-            <span class="sr-only">Search the menu</span>
-            <input id="menuSearch" type="search" placeholder="Search shawarma, kofta, كنافة…" autocomplete="off">
-            <button id="clearSearch" type="button" aria-label="Clear menu search" hidden>Clear</button>
+            <span class="sr-only">ابحث في المنيو</span>
+            <input id="menuSearch" type="search" placeholder="ابحث عن شاورما، كفتة، كنافة…" data-i18n-placeholder="Search shawarma, kofta, كنافة…" autocomplete="off">
+            <button id="clearSearch" type="button" aria-label="مسح بحث المنيو" data-i18n-aria-label="Clear menu search" hidden>مسح</button>
           </label>
           <p class="menu-count" id="menuCount" role="status" aria-live="polite"></p>
         </div>
 
         <div class="category-wrap">
-          <div class="category-filters" id="categoryFilters" aria-label="Filter menu by category"></div>
+          <div class="category-filters" id="categoryFilters" aria-label="تصفية المنيو حسب القسم" data-i18n-aria-label="Filter menu by category"></div>
         </div>
 
         <h3 id="currentCategoryTitle" style="margin:8px 0 16px;color:#005431" aria-live="polite"></h3>
@@ -151,13 +151,13 @@
 
         <div class="empty-state" id="emptyState" hidden>
           <p lang="ar" dir="rtl">لا توجد نتائج</p>
-          <h3>No dishes found</h3>
-          <p>Try another search or browse the full menu.</p>
-          <button class="button button-green" id="resetFilters" type="button">Reset filters</button>
+          <h3>لم نعثر على أطباق</h3>
+          <p>جرّب بحثًا آخر أو تصفّح المنيو كاملًا.</p>
+          <button class="button button-green" id="resetFilters" type="button">إعادة ضبط الفلاتر</button>
         </div>
 
         <div class="menu-more-wrap">
-          <button class="button button-outline" id="showMore" type="button">Show more dishes</button>
+          <button class="button button-outline" id="showMore" type="button">عرض أطباق أخرى</button>
         </div>
       </div>
     </section>
@@ -166,17 +166,17 @@
       <div class="order-pattern" aria-hidden="true"></div>
       <div class="shell order-inner">
         <div>
-          <p class="eyebrow eyebrow-light">The current restaurant menu</p>
-          <h2 id="orderTitle">Explore.</h2>
-          <p class="order-script">Find your next favorite.</p>
+          <p class="eyebrow eyebrow-light">منيو المطعم الحالي</p>
+          <h2 id="orderTitle">اكتشف.</h2>
+          <p class="order-script">اكتشف طبقك المفضل القادم.</p>
         </div>
         <div class="order-action">
-          <p>Browse every current category, dish, and EGP price from Khan Al Harir’s official QR menu.</p>
+          <p>تصفّح جميع الأقسام والأطباق والأسعار الحالية بالجنيه المصري من منيو QR الرسمي لخان الحرير.</p>
           <a class="button button-orange button-large" href="#menu">
-            View the <strong>full menu</strong>
+            شاهد <strong>المنيو كاملًا</strong>
             <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>
           </a>
-          <small>Prices load directly from the restaurant’s official menu.</small>
+          <small>تُحمّل الأسعار مباشرة من منيو المطعم الرسمي.</small>
         </div>
       </div>
     </section>
@@ -186,13 +186,13 @@
         <img src="assets/family-table-3840.jpg" srcset="assets/family-table-960.jpg 960w, assets/family-table-1920.jpg 1920w, assets/family-table-3840.jpg 3840w" sizes="(min-width: 900px) 54vw, 100vw" alt="Khan Al Harir family feast with shawarma, grilled chicken, rice, salads and sides" width="3840" height="1920" loading="lazy" decoding="async">
       </div>
       <div class="about-copy">
-        <p class="eyebrow">At the table <span lang="ar" dir="rtl">على السفرة</span></p>
-        <h2 id="aboutTitle">A taste of Syria,<br><em>at home in New Cairo.</em></h2>
-        <p>Khan Al Harir brings the generous spirit of a Syrian table to El Tagamo3. Shawarma, charcoal-grilled meats, colorful mezze, warm bread, and sweets all invite you to slow down and share.</p>
-        <p>Come for a quick sandwich, gather over a mixed grill, or take dinner home. The menu offers both everyday favorites and generous meals for a full table.</p>
+        <p class="eyebrow">على السفرة <span lang="ar" dir="rtl">على السفرة</span></p>
+        <h2 id="aboutTitle">مذاق من سوريا،<br><em>في قلب القاهرة الجديدة.</em></h2>
+        <p>يقدّم خان الحرير روح الضيافة السورية الأصيلة إلى التجمع. الشاورما والمشاوي على الفحم والمقبلات الملوّنة والخبز الدافئ والحلويات تدعوك للتمهّل والمشاركة.</p>
+        <p>تعال لسندوتش سريع، أو اجتمع حول طبق مشاوي مشكلة، أو خذ العشاء إلى بيتك. يقدم المنيو اختيارات يومية محبوبة ووجبات سخية لسفرة كاملة.</p>
         <div class="about-signature">
           <img src="assets/khan-logo.webp" alt="" width="72" height="72" loading="lazy">
-          <p><strong>Khan Al Harir</strong><span>Syrian &amp; Middle Eastern restaurant</span></p>
+          <p><strong>Khan Al Harir</strong><span>مطعم سوري وشرق أوسطي</span></p>
         </div>
       </div>
     </section>
@@ -201,16 +201,16 @@
       <div class="shell">
         <div class="section-heading gallery-heading">
           <div>
-            <p class="eyebrow">From the kitchen <span lang="ar" dir="rtl">من المطبخ</span></p>
-            <h2 id="galleryTitle">A feast for the eyes.</h2>
+            <p class="eyebrow">من المطبخ <span lang="ar" dir="rtl">من المطبخ</span></p>
+            <h2 id="galleryTitle">وليمة تسرّ العين.</h2>
           </div>
         </div>
 
         <div class="reel-showcase" id="facebookReel" data-reel-url="https://www.facebook.com/reel/4587702848213268">
-          <div class="reel-frame" aria-label="Khan Al Harir Facebook reel">
+          <div class="reel-frame" aria-label="ريل خان الحرير على فيسبوك" data-i18n-aria-label="Khan Al Harir Facebook reel">
             <div class="reel-poster" id="reelPoster" aria-live="polite">
               <img src="assets/khan-logo.webp" alt="" width="112" height="112">
-              <span>Loading the reel…</span>
+              <span>جارٍ تحميل الريل…</span>
             </div>
             <div class="fb-video" id="facebookReelPlayer"
               data-href="https://www.facebook.com/reel/4587702848213268"
@@ -218,15 +218,15 @@
               data-autoplay="false"
               data-allowfullscreen="true"
               data-show-text="false"></div>
-            <button class="reel-play" id="reelPlay" type="button" aria-label="Play video" hidden>
+            <button class="reel-play" id="reelPlay" type="button" aria-label="تشغيل الفيديو" data-i18n-aria-label="Play video" hidden>
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 7 8 5-8 5Z"/></svg>
             </button>
-            <button class="reel-sound" id="reelSound" type="button" aria-label="Turn sound on" aria-pressed="false" hidden>
+            <button class="reel-sound" id="reelSound" type="button" aria-label="تشغيل الصوت" data-i18n-aria-label="Turn sound on" aria-pressed="false" hidden>
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10v4h3l4 3V7l-4 3H5Z"/><path class="sound-wave" d="M15 9.5a4 4 0 0 1 0 5M17.5 7a7 7 0 0 1 0 10"/><path class="sound-muted" d="m16 10 4 4m0-4-4 4"/></svg>
-              <span>Turn sound on</span>
+              <span>تشغيل الصوت</span>
             </button>
             <a class="reel-fallback" id="reelFallback" href="https://www.facebook.com/reel/4587702848213268" target="_blank" rel="noopener noreferrer" hidden>
-              Watch on Facebook <span aria-hidden="true">↗</span>
+              شاهد على فيسبوك <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -236,30 +236,30 @@
     <section class="contact-section" id="contact" aria-labelledby="contactTitle">
       <div class="shell contact-grid">
         <div class="contact-heading">
-          <p class="eyebrow eyebrow-light">Find your way to the Khan</p>
-          <h2 id="contactTitle">Your table<br><em>is in New Cairo.</em></h2>
+          <p class="eyebrow eyebrow-light">طريقك إلى خان الحرير</p>
+          <h2 id="contactTitle">سفرتك<br><em>في القاهرة الجديدة.</em></h2>
           <a class="button button-cream" href="https://www.google.com/maps/search/?api=1&amp;query=Khan+Al+Harir+Restaurant+Mall+24+Banafseg+New+Cairo" target="_blank" rel="noopener noreferrer">
-            Open in Google Maps
+            أفتح خريطة موقع المطعم
             <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M7 5h8v8"/></svg>
           </a>
         </div>
         <address class="contact-details">
           <div>
-            <span>Branch</span>
-            <strong>Banafseg, First Settlement</strong>
-            <p>Mall 24, Banafseg Service Area,<br>Villa 10, Dr. Ahmed Okasha Street,<br>New Cairo, Egypt</p>
+            <span>الفرع</span>
+            <strong>البنفسج، التجمع الأول</strong>
+            <p>مول 24، منطقة خدمات البنفسج،<br>فيلا 10، شارع د. أحمد عكاشة،<br>القاهرة الجديدة، مصر</p>
           </div>
           <div>
-            <span>Delivery hotline</span>
+            <span>الخط الساخن للتوصيل</span>
             <a href="tel:19443">19443</a>
           </div>
           <div>
-            <span>Branch phone</span>
+            <span>هاتف الفرع</span>
             <a href="tel:+201050714404" dir="ltr">+20 105 071 4404</a>
           </div>
           <div class="official-hours">
-            <span>Opening hours</span>
-            <strong id="openingHoursSummary">Every day: 9:00 AM – 4:00 AM</strong>
+            <span>مواعيد العمل</span>
+            <strong id="openingHoursSummary">يوميًا: من ٩:٠٠ صباحًا حتى ٤:٠٠ صباحًا</strong>
           </div>
         </address>
       </div>
@@ -268,36 +268,36 @@
 
   <footer class="site-footer">
     <div class="shell footer-top">
-      <a class="footer-brand" href="#home" aria-label="Back to top">
+      <a class="footer-brand" href="#home" aria-label="العودة إلى أعلى الصفحة" data-i18n-aria-label="Back to top">
         <img src="assets/khan-logo.webp" alt="" width="72" height="72" loading="lazy">
         <span><strong>Khan Al Harir</strong><span lang="ar" dir="rtl">خان الحرير</span></span>
       </a>
-      <nav aria-label="Footer navigation">
-        <a href="#menu">Menu</a><a href="#about">About</a><a href="#gallery">Latest videos</a><a href="#contact">Contact</a>
+      <nav aria-label="تنقل التذييل" data-i18n-aria-label="Footer navigation">
+        <a data-i18n-en="Menu" href="#menu">المنيو</a><a href="#about">عن المطعم</a><a href="#gallery">أحدث الفيديوهات</a><a href="#contact">تواصل معنا</a>
       </nav>
-      <a class="text-link text-link-light" href="#menu">View the menu <span aria-hidden="true">↑</span></a>
+      <a class="text-link text-link-light" href="#menu">شاهد المنيو <span aria-hidden="true">↑</span></a>
     </div>
     <div class="shell footer-social">
       <div class="footer-social-copy">
-        <p class="eyebrow eyebrow-light">Follow Khan Al Harir</p>
-        <p>Stay close to our Halaby table, latest dishes, offers, and restaurant moments.</p>
+        <p class="eyebrow eyebrow-light">تابع خان الحرير</p>
+        <p>خليك قريب من سفرتنا الحلبية، وأحدث الأطباق والعروض ولحظات المطعم.</p>
       </div>
-      <div class="social-links" aria-label="Khan Al Harir social media">
-        <a class="social-link social-facebook" href="https://www.facebook.com/khan.alharir.restaurant" target="_blank" rel="noopener noreferrer" aria-label="Open Khan Al Harir on Facebook">
+      <div class="social-links" aria-label="حسابات خان الحرير على وسائل التواصل" data-i18n-aria-label="Khan Al Harir social media">
+        <a class="social-link social-facebook" href="https://www.facebook.com/khan.alharir.restaurant" target="_blank" rel="noopener noreferrer" aria-label="افتح صفحة خان الحرير على فيسبوك" data-i18n-aria-label="Open Khan Al Harir on Facebook">
           <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073c0 6.026 4.388 11.02 10.125 11.927v-8.437H7.078v-3.49h3.047V9.414c0-3.025 1.792-4.696 4.533-4.696 1.312 0 2.686.236 2.686.236v2.97H15.83c-1.491 0-1.956.93-1.956 1.886v2.263h3.328l-.532 3.49h-2.796V24C19.612 23.093 24 18.099 24 12.073Z"/></svg></span>
-          <span>Facebook</span>
+          <span>فيسبوك</span>
         </a>
-        <a class="social-link social-instagram" href="https://www.instagram.com/khan.alharir.restaurant/" target="_blank" rel="noopener noreferrer" aria-label="Open Khan Al Harir on Instagram">
+        <a class="social-link social-instagram" href="https://www.instagram.com/khan.alharir.restaurant/" target="_blank" rel="noopener noreferrer" aria-label="افتح صفحة خان الحرير على إنستجرام" data-i18n-aria-label="Open Khan Al Harir on Instagram">
           <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.7" r="1" class="social-fill"/></svg></span>
-          <span>Instagram</span>
+          <span>إنستجرام</span>
         </a>
-        <a class="social-link social-tiktok" href="https://www.tiktok.com/@khan.alharir.restaurant" target="_blank" rel="noopener noreferrer" aria-label="Open Khan Al Harir on TikTok">
+        <a class="social-link social-tiktok" href="https://www.tiktok.com/@khan.alharir.restaurant" target="_blank" rel="noopener noreferrer" aria-label="افتح صفحة خان الحرير على تيك توك" data-i18n-aria-label="Open Khan Al Harir on TikTok">
           <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.53.02c1.3-.02 2.6-.01 3.9-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03a12.3 12.3 0 0 1-4.2-.97c-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94a7.16 7.16 0 0 1-5.9 3.21 7.07 7.07 0 0 1-4.08-1.03 7.22 7.22 0 0 1-3.65-5.72c-.02-.5-.03-1-.01-1.49a7.2 7.2 0 0 1 2.58-4.96 7.05 7.05 0 0 1 6.15-1.72c.02 1.48-.04 2.96-.04 4.44a3.25 3.25 0 0 0-3.02.37 3.2 3.2 0 0 0-1.36 1.75c-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07Z"/></svg></span>
-          <span>TikTok</span>
+          <span>تيك توك</span>
         </a>
-        <a class="social-link social-whatsapp" href="https://wa.me/201155075861" target="_blank" rel="noopener noreferrer" aria-label="Chat with Khan Al Harir on WhatsApp">
+        <a class="social-link social-whatsapp" href="https://wa.me/201155075861" target="_blank" rel="noopener noreferrer" aria-label="تواصل مع خان الحرير على واتساب" data-i18n-aria-label="Chat with Khan Al Harir on WhatsApp">
           <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a8.7 8.7 0 0 0-7.5 13.1L3.4 21l5-1.1A8.7 8.7 0 1 0 12 3Zm0 3a5.7 5.7 0 0 1 4.9 8.7l-.4.6.5 1.7-1.8-.4-.6.3A5.7 5.7 0 1 1 12 6Zm-2.4 2.7c-.3 0-.7.1-.9.4-.3.4-.8 1-.8 2.3 0 1.4.9 2.7 1.1 2.9.1.2 1.8 2.8 4.5 3.8 2.2.8 2.7.7 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.2-.4-.3-.8-.5l-1.6-.8c-.2-.1-.5-.2-.7.2l-.8 1c-.1.2-.3.2-.6.1a6.4 6.4 0 0 1-3.2-2.8c-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.5-.5-.8-.5h-.5Z"/></svg></span>
-          <span>WhatsApp</span>
+          <span>واتساب</span>
         </a>
       </div>
     </div>
@@ -310,7 +310,7 @@
   </footer>
 
   <a class="floating-order" href="#menu">
-    View the menu <span aria-hidden="true">↓</span>
+    شاهد المنيو <span aria-hidden="true">↓</span>
   </a>
 
   <dialog class="menu-detail" id="menuDetail" aria-labelledby="menuDetailName">
@@ -379,7 +379,7 @@
             <label><span>Name</span><input id="customerName" autocomplete="name" maxlength="80" required></label>
             <label><span>Egyptian mobile number</span><input id="customerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required></label>
             <div class="pickup-fields" id="pickupFields">
-              <label><span>Branch</span><select id="pickupBranch"><option value="Banafseg, First Settlement">Banafseg, First Settlement</option></select></label>
+              <label><span>الفرع</span><select id="pickupBranch"><option value="Banafseg, First Settlement">البنفسج، التجمع الأول</option></select></label>
               <label><span>Pickup time</span><select id="pickupTime"><option value="As soon as possible">As soon as possible</option><option value="In 30 minutes">In 30 minutes</option><option value="In 45 minutes">In 45 minutes</option><option value="In 60 minutes">In 60 minutes</option><option value="scheduled">Choose a date and time</option></select></label>
               <label class="field-wide" id="pickupScheduleField" hidden><b id="pickupScheduleLabel">Pickup date and time (Cairo time)</b><input id="pickupDateTime" type="datetime-local" step="60" aria-describedby="pickupScheduleNote"><small id="pickupScheduleNote">Requested time is subject to restaurant confirmation.</small></label>
             </div>
@@ -436,15 +436,15 @@
     </div>
   </dialog>
 
-  <dialog class="lightbox" id="lightbox" aria-label="Food photo viewer">
+  <dialog class="lightbox" id="lightbox" aria-label="عارض صور الطعام" data-i18n-aria-label="Food photo viewer">
     <div class="lightbox-frame">
-      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photo viewer">×</button>
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="إغلاق عارض الصور" data-i18n-aria-label="Close photo viewer">×</button>
       <img id="lightboxImage" src="assets/hero-shawarma.webp" alt="">
       <div class="lightbox-bar">
         <p id="lightboxCaption"></p>
         <div>
-          <button id="lightboxPrev" type="button" aria-label="Previous photo">←</button>
-          <button id="lightboxNext" type="button" aria-label="Next photo">→</button>
+          <button id="lightboxPrev" type="button" aria-label="الصورة السابقة" data-i18n-aria-label="Previous photo">←</button>
+          <button id="lightboxNext" type="button" aria-label="الصورة التالية" data-i18n-aria-label="Next photo">→</button>
         </div>
       </div>
     </div>

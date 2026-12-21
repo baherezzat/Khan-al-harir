@@ -862,6 +862,16 @@ function currentCategoryLabel(category) {
   return currentLanguage === "ar" ? categoryLabelsAr[category] : categoryLabels[category];
 }
 
+// index.html ships in Arabic (the default language), so the English for each
+// static text is looked up in reverse. Where one Arabic text stands for more
+// than one English text, its parent element names the English in data-i18n-en.
+const staticTextEn = new Map();
+const ambiguousStaticTextAr = new Set();
+staticTextAr.forEach((arabic, english) => {
+  if (staticTextEn.has(arabic)) ambiguousStaticTextAr.add(arabic);
+  else staticTextEn.set(arabic, english);
+});
+
 function initializeStaticTranslations() {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let node;
@@ -869,11 +879,19 @@ function initializeStaticTranslations() {
     const parent = node.parentElement;
     if (!parent || parent.closest("script, style, #menuGrid, #categoryFilters, #menuCount")) continue;
     const key = node.nodeValue.trim();
-    const arabic = staticTextAr.get(key);
-    if (!arabic) continue;
+    let english;
+    let arabic;
+    if (staticTextAr.has(key)) {
+      english = key;
+      arabic = staticTextAr.get(key);
+    } else if (staticTextEn.has(key) && !parent.closest('[lang="ar"]:not(html)')) {
+      // Text marked lang="ar" is an Arabic accent kept in both languages.
+      arabic = key;
+      english = (ambiguousStaticTextAr.has(key) && parent.dataset.i18nEn) || staticTextEn.get(key);
+    } else continue;
     const leading = node.nodeValue.match(/^\s*/)?.[0] || "";
     const trailing = node.nodeValue.match(/\s*$/)?.[0] || "";
-    staticTextNodes.push({ node, en: node.nodeValue, ar: `${leading}${arabic}${trailing}` });
+    staticTextNodes.push({ node, en: `${leading}${english}${trailing}`, ar: `${leading}${arabic}${trailing}` });
   }
 }
 
