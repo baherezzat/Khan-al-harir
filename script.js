@@ -2097,6 +2097,10 @@ if ("IntersectionObserver" in window && !prefersReducedMotion.matches) {
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
 
   document.querySelectorAll(".cuisine-tile, .section-heading, .order-inner, .about-image-wrap, .about-copy, .reel-showcase, .contact-grid > *").forEach((element, index) => {
+    // Content already on screen at load is shown as-is: hiding it to fade it
+    // in would only delay the first paint (and the cuisine photos).
+    const rect = element.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) return;
     element.classList.add("reveal-prep");
     element.style.transitionDelay = `${(index % 3) * 45}ms`;
     revealObserver.observe(element);

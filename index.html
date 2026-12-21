@@ -10,11 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" href="assets/hero-banquet-desktop-4k.webp" as="image" media="(min-width: 900px)">
-  <link rel="preload" href="assets/hero-banquet-mobile.webp" as="image" media="(max-width: 899px)">
+  <link rel="preload" href="assets/hero-banquet-desktop-4k.webp" as="image" media="(min-width: 900px)" fetchpriority="high">
+  <link rel="preload" href="assets/hero-banquet-mobile.webp" as="image" media="(max-width: 899px)" fetchpriority="high">
   <link rel="stylesheet" href="style.css?v=20261204-arabic-title-approved">
   <script src="online-menu.js" defer></script>
-  <script src="script.js?v=cf-menu-1" defer></script>
+  <script src="script.js?v=cf-menu-2" defer></script>
 </head>
 <body>
   <div id="fb-root"></div>
@@ -75,7 +75,7 @@
     <section class="hero" id="home" aria-labelledby="heroTitle">
       <picture>
         <source media="(max-width: 899px)" srcset="assets/hero-banquet-mobile.webp">
-        <img class="hero-image" src="assets/hero-banquet-desktop-4k.webp" alt="Syrian feast with charcoal grills, rice, hummus, and traditional mezze" width="3840" height="2160">
+        <img class="hero-image" src="assets/hero-banquet-desktop-4k.webp" alt="Syrian feast with charcoal grills, rice, hummus, and traditional mezze" width="3840" height="2160" fetchpriority="high" decoding="async">
       </picture>
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-pattern" aria-hidden="true"></div>
@@ -102,12 +102,12 @@
 
     <section class="cuisine-gateways" aria-label="Explore the menu by cuisine">
       <button class="cuisine-tile" type="button" data-category-link="meat-grills">
-        <img src="assets/cuisine-grills-3840.webp" alt="Syrian mixed charcoal grill with lamb chops, kebab, kofta, shish tawook, vegetables, and flatbread" width="3840" height="2160" loading="lazy">
+        <img src="assets/cuisine-grills-960.webp" alt="Syrian mixed charcoal grill with lamb chops, kebab, kofta, shish tawook, vegetables, and flatbread" width="960" height="540" loading="lazy" decoding="async">
         <span class="tile-scrim" aria-hidden="true"></span>
         <span class="tile-copy"><small>From the coals</small><strong>Charcoal &amp; grills</strong><span>Explore the grill ↗</span></span>
       </button>
       <button class="cuisine-tile" type="button" data-category-link="appetizers">
-        <img src="assets/cuisine-mezze-3840.webp" alt="Syrian mezze spread with hummus, muhammara, baba ganoush, tabbouleh, kibbeh, falafel, grape leaves, and bread" width="3840" height="2160" loading="lazy">
+        <img src="assets/cuisine-mezze-960.webp" alt="Syrian mezze spread with hummus, muhammara, baba ganoush, tabbouleh, kibbeh, falafel, grape leaves, and bread" width="960" height="540" loading="lazy" decoding="async">
         <span class="tile-scrim" aria-hidden="true"></span>
         <span class="tile-copy"><small>Made for sharing</small><strong>Mezze</strong><span>Start with a small plate ↗</span></span>
       </button>
