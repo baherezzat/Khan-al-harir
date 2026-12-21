@@ -76,15 +76,17 @@ export default async function handler(request, response) {
   response.setHeader("Vary", "Origin");
   if (CLOUDFLARE_ORIGINS.has(origin)) response.setHeader("Access-Control-Allow-Origin", origin);
   try {
-    const data = await service.get();
-    if(process.env.BLOB_READ_WRITE_TOKEN) {
-      const {waitUntil} = await import("@vercel/functions");
-      waitUntil(archiveMenuImages(data).catch(()=>{}));
-    }
+    const {waitUntil} = await import("@vercel/functions");
+    // Serve a complete snapshot while the shared service checks the official menu.
+    const snapshot = service.getSaved();
+    waitUntil(service.get().then(async current => {
+      if (process.env.BLOB_READ_WRITE_TOKEN) await archiveMenuImages(current);
+    }).catch(error => console.warn("Background menu refresh failed", error)));
+    const data = await snapshot;
 
-
-    // Only complete snapshots are served; short edge caching absorbs customer traffic.
-    response.setHeader("Cache-Control", data.stale ? "public, max-age=0, s-maxage=15, must-revalidate" : "public, max-age=0, s-maxage=60, must-revalidate");
+    response.setHeader("Cache-Control", data.stale
+      ? "public, max-age=0, s-maxage=15, stale-while-revalidate=30"
+      : "public, max-age=10, s-maxage=60, stale-while-revalidate=30");
     response.setHeader("X-Menu-Source", data.stale ? "saved" : "current");
     return response.status(200).json({ status: true, data });
   } catch (error) {

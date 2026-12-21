@@ -4,6 +4,7 @@ import {imageArchive} from "../lib/blob-images.js";
 const ALLOWED_IMAGE_HOSTS = new Set(["dashboard.iconapp.site"]);
 const OUTPUT_WIDTH = 1000;
 const OUTPUT_HEIGHT = 750;
+const THUMBNAIL_WIDTHS = new Set([240, 480, 720]);
 
 export default async function handler(request, response) {
   if (request.method !== "GET") {
@@ -29,11 +30,15 @@ export default async function handler(request, response) {
       return response.status(200).send(sourceBuffer);
     }
 
+    const requestedWidth = Number(request.query?.width);
+    const thumbnail = fitMode === "cover" && THUMBNAIL_WIDTHS.has(requestedWidth);
+    const width = thumbnail ? requestedWidth : OUTPUT_WIDTH;
+    const height = thumbnail ? width * 3 / 4 : OUTPUT_HEIGHT;
     const image = await sharp(sourceBuffer)
       .rotate()
       .resize({
-        width: OUTPUT_WIDTH,
-        height: OUTPUT_HEIGHT,
+        width,
+        height,
         fit: fitMode,
         position: fitMode === "cover" ? sharp.strategy.attention : "centre",
         background: "#fbfaf5",
@@ -41,7 +46,7 @@ export default async function handler(request, response) {
         withoutEnlargement: false
       })
       .sharpen({ sigma: 0.7, m1: 0.6, m2: 0.25 })
-      .webp({ quality: 91, effort: 4, smartSubsample: true })
+      .webp({ quality: thumbnail ? 72 : 91, effort: thumbnail ? 3 : 4, smartSubsample: true })
       .toBuffer();
 
     response.setHeader("Content-Type", "image/webp");

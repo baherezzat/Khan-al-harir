@@ -456,12 +456,13 @@ function productCustomizationGroups(product) {
   return [...attributes, ...addons].filter(group => group.values.length);
 }
 
-function enhancedMenuImage(source, mode = "cover") {
+function enhancedMenuImage(source, mode = "cover", width) {
   if (!source) return "assets/image-fallback.svg";
   try {
     const url = new URL(source, window.location.href);
     if (url.protocol === "https:" && url.hostname === "dashboard.iconapp.site") {
-      return `${menuServiceOrigin}/api/menu-image?v=4&mode=${mode}&src=${encodeURIComponent(url.href)}`;
+      const size = width ? `&width=${width}` : "";
+      return `${menuServiceOrigin}/api/menu-image?v=4&mode=${mode}${size}&src=${encodeURIComponent(url.href)}`;
     }
   } catch {}
   return source;
@@ -529,8 +530,8 @@ function updateMenuSourceMessage() {
   if (notice) {
     notice.hidden = !menuSyncUnavailable;
     notice.textContent = currentLanguage === "ar"
-      ? "تعذر تحديث المنيو الآن. نعرض آخر نسخة متاحة ونحاول مجددًا تلقائيًا؛ يرجى تأكيد الأسعار مع المطعم."
-      : "The menu could not refresh. Showing the last available version and retrying automatically; please confirm prices with the restaurant.";
+      ? "نعرض آخر نسخة محفوظة من المنيو ونحدّثها تلقائيًا. يرجى تأكيد الأسعار مع المطعم."
+      : "Showing the latest saved menu while it updates automatically. Please confirm prices with the restaurant.";
   }
 }
 
@@ -594,7 +595,8 @@ async function fetchJSON(url) {
   let lastError;
   for (let attempt = 0; attempt <= MENU_REQUEST_RETRIES; attempt += 1) {
     try {
-      const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(url === menuBundleUrl ? 55000 : 12000), headers: { Accept: "application/json" } });
+      const isMenuBundle = url === menuBundleUrl;
+      const response = await fetch(url, { cache: isMenuBundle ? "default" : "no-store", signal: AbortSignal.timeout(isMenuBundle ? 15000 : 12000), headers: { Accept: "application/json" } });
       if (!response.ok) {
         const retryable = response.status === 429 || response.status >= 500;
         if (!retryable || attempt === MENU_REQUEST_RETRIES) throw new Error(`Menu request failed (${response.status})`);
@@ -988,10 +990,14 @@ function menuCard(item) {
   const optionsBadge = hasAddons
     ? (isArabic ? "+ إضافات متاحة" : "+ Extras available")
     : (isArabic ? "اختيارات متاحة" : "Options available");
+  const originalImage = item.originalImage || item.image;
+  const thumbnail = enhancedMenuImage(originalImage, "cover", 480);
+  const responsiveImage = thumbnail === originalImage ? "" :
+    `srcset="${[240, 480, 720].map(width => `${escapeHTML(enhancedMenuImage(originalImage, "cover", width))} ${width}w`).join(", ")}" sizes="(max-width: 599px) clamp(98px, 30vw, 140px), (max-width: 899px) 44vw, (max-width: 1279px) 30vw, 270px"`;
   return `
     <article class="menu-card" data-item-id="${escapeHTML(item.id)}" tabindex="0" role="button" aria-label="${escapeHTML(isArabic ? `عرض تفاصيل ${displayName}` : `View details for ${displayName}`)}">
       <div class="menu-card-media">
-        <img src="${escapeHTML(item.image)}" data-original-src="${escapeHTML(item.originalImage || "")}" alt="${escapeHTML(displayName)}" width="1000" height="750" loading="lazy" decoding="async">
+        <img src="${escapeHTML(thumbnail)}" ${responsiveImage} data-original-src="${escapeHTML(item.originalImage || "")}" alt="${escapeHTML(displayName)}" width="480" height="360" loading="lazy" decoding="async">
         ${item.customizationGroups?.length ? `<span class="menu-card-options-badge">${optionsBadge}</span>` : ""}
       </div>
       <div class="menu-card-body">
@@ -2010,6 +2016,7 @@ lightbox.addEventListener("close", () => {
 document.addEventListener("error", event => {
   const image = event.target;
   if (!(image instanceof HTMLImageElement) || image.dataset.fallbackApplied) return;
+  image.removeAttribute("srcset");
   if (image.dataset.originalSrc && !image.dataset.originalTried) {
     image.dataset.originalTried = "true";
     image.src = image.dataset.originalSrc;
