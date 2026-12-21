@@ -10,6 +10,7 @@ const PAGE_SIZE = 12;
 const MENU_REFRESH_INTERVAL_MS = 2 * 60 * 1000;
 const MENU_REFRESH_MIN_GAP_MS = 30 * 1000;
 const MENU_CACHE_KEY = "khan-official-menu-v1";
+const QUICK_MENU_URL = "data/menu-quick-view.json";
 const MENU_CACHE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 const MENU_REQUEST_RETRIES = 2;
 // Cloudflare serves the static site; the shared menu and image APIs run on Vercel.
@@ -468,7 +469,7 @@ function enhancedMenuImage(source, mode = "cover", width) {
   return source;
 }
 
-function productToMenuItem(product, category) {
+function productToMenuItem(product, category, directSource = false) {
   const range = productPriceRange(product);
   const basePrice = asPrice(product.discounted_price) ?? asPrice(product.price);
   const priceOptions = productPriceOptions(product);
@@ -487,7 +488,7 @@ function productToMenuItem(product, category) {
     priceOptions,
     customizationGroups: productCustomizationGroups(product),
     priceStatus: Number.isFinite(basePrice) ? "verified" : "unverified",
-    image: enhancedMenuImage(originalImage),
+    image: directSource ? originalImage : enhancedMenuImage(originalImage),
     originalImage,
     illustrative: false,
     official: true
@@ -543,7 +544,8 @@ function readOfficialMenuCache() {
     if (!Number.isFinite(cached.savedAt) || Date.now() - cached.savedAt > MENU_CACHE_MAX_AGE_MS) return null;
     cached.items = cached.items.map(item => {
       const originalImage = item.originalImage || item.image || "assets/image-fallback.svg";
-      return { ...item, originalImage, image: enhancedMenuImage(originalImage) };
+      const image = item.image === originalImage ? originalImage : enhancedMenuImage(originalImage);
+      return { ...item, originalImage, image };
     });
     return cached;
   } catch (_) {
@@ -632,7 +634,7 @@ async function fetchOfficialMenuBundle(apiBase, branchId) {
     fetchJSON(`${apiBase}/branches/${branchId}/categories`),
     fetchJSON(`${apiBase}/branches/khan-al-harir`).catch(() => null)
   ]);
-  return { categories: categories.map(category => ({ ...category, products: null })), branch };
+  return { categories: categories.map(category => ({ ...category, products: null })), branch, directSource: true };
 }
 
 const dayLabels = {
@@ -691,7 +693,7 @@ function applyOfficialBranchInfo(branch) {
   renderOfficialHours();
 }
 
-async function loadOfficialMenu({ preserveView = false } = {}) {
+async function loadOfficialMenu({ preserveView = false, initialSnapshot = null } = {}) {
   if (menuRefreshInFlight) return;
   const { apiBase, branchId } = menuSource;
   if (!apiBase || !branchId) {
@@ -703,10 +705,11 @@ async function loadOfficialMenu({ preserveView = false } = {}) {
 
   menuRefreshInFlight = true;
   lastMenuRefreshAt = Date.now();
-  const cachedMenu = readOfficialMenuCache();
+  const cachedMenu = initialSnapshot || readOfficialMenuCache();
   if (!menuItems.length && cachedMenu) {
     applyOfficialMenu(cachedMenu.categories, cachedMenu.items, { preserveView });
     applyOfficialBranchInfo(cachedMenu.branch);
+    if (cachedMenu.isQuickSnapshot) menuSyncUnavailable = true;
     updateMenuSourceMessage();
     renderMenu();
     preserveView = true;
@@ -739,7 +742,7 @@ async function loadOfficialMenu({ preserveView = false } = {}) {
         const products = Array.isArray(bundledProducts)
           ? bundledProducts
           : (await fetchJSON(`${apiBase}/branches/${branchId}/categories/${category.sourceId}/products`)).products || [];
-        return products.map(product => productToMenuItem(product, category.source));
+        return products.map(product => productToMenuItem(product, category.source, bundle.directSource));
       }));
       results.forEach((result, index) => {
         if (result.status === "fulfilled") loadedItems.push(...result.value);
@@ -773,6 +776,28 @@ async function loadOfficialMenu({ preserveView = false } = {}) {
   } finally {
     menuRefreshInFlight = false;
   }
+}
+
+async function startMenu() {
+  let initialSnapshot = readOfficialMenuCache();
+  if (!initialSnapshot) {
+    try {
+      const response = await fetch(QUICK_MENU_URL, { signal: AbortSignal.timeout(4500) });
+      if (!response.ok) throw new Error("Quick menu unavailable");
+      const saved = await response.json();
+      if (!Number.isFinite(Date.parse(saved.sourceFetchedAt)) ||
+        !Array.isArray(saved.categories) || !saved.categories.length ||
+        !Array.isArray(saved.items) || !saved.items.length) throw new Error("Invalid quick menu");
+      initialSnapshot = {
+        ...saved,
+        isQuickSnapshot: true,
+        items: saved.items.map(item => ({ ...item, image: item.originalImage || "assets/image-fallback.svg" }))
+      };
+    } catch {
+      // A failed snapshot request must not prevent the official menu from loading.
+    }
+  }
+  return loadOfficialMenu({ initialSnapshot });
 }
 
 function refreshOfficialMenuIfStale() {
@@ -991,13 +1016,13 @@ function menuCard(item) {
     ? (isArabic ? "+ إضافات متاحة" : "+ Extras available")
     : (isArabic ? "اختيارات متاحة" : "Options available");
   const originalImage = item.originalImage || item.image;
-  const thumbnail = enhancedMenuImage(originalImage, "cover", 480);
+  const thumbnail = item.image === originalImage ? originalImage : enhancedMenuImage(originalImage, "cover", 480);
   const responsiveImage = thumbnail === originalImage ? "" :
     `srcset="${[240, 480, 720].map(width => `${escapeHTML(enhancedMenuImage(originalImage, "cover", width))} ${width}w`).join(", ")}" sizes="(max-width: 599px) clamp(98px, 30vw, 140px), (max-width: 899px) 44vw, (max-width: 1279px) 30vw, 270px"`;
   return `
     <article class="menu-card" data-item-id="${escapeHTML(item.id)}" tabindex="0" role="button" aria-label="${escapeHTML(isArabic ? `عرض تفاصيل ${displayName}` : `View details for ${displayName}`)}">
       <div class="menu-card-media">
-        <img src="${escapeHTML(thumbnail)}" ${responsiveImage} data-original-src="${escapeHTML(item.originalImage || "")}" alt="${escapeHTML(displayName)}" width="480" height="360" loading="lazy" decoding="async">
+        <img src="${escapeHTML(thumbnail)}" ${responsiveImage} data-original-src="${escapeHTML(thumbnail === originalImage ? "" : item.originalImage || "")}" alt="${escapeHTML(displayName)}" width="480" height="360" loading="lazy" decoding="async">
         ${item.customizationGroups?.length ? `<span class="menu-card-options-badge">${optionsBadge}</span>` : ""}
       </div>
       <div class="menu-card-body">
@@ -1164,7 +1189,7 @@ function customizationOptionMarkup(item, group, groupIndex, value, valueIndex) {
     ? `${group.overridePrice ? "" : "+"}${formatCurrency(value.price)}`
     : (isArabic ? "بدون زيادة" : "No extra charge");
   const image = value.image
-    ? `<img src="${escapeHTML(enhancedMenuImage(value.image, "original"))}" alt="" width="48" height="48" loading="lazy">`
+    ? `<img src="${escapeHTML(item.image === item.originalImage ? value.image : enhancedMenuImage(value.image, "original"))}" alt="" width="48" height="48" loading="lazy">`
     : "";
   return `<label class="customization-option">
     <input type="${inputType}" name="${escapeHTML(inputName)}" value="${escapeHTML(value.id)}"
@@ -1233,8 +1258,9 @@ function populateMenuDetail(item) {
   delete menuDetailImage.dataset.originalTried;
   delete menuDetailImage.dataset.fallbackApplied;
   menuDetailImage.classList.remove("has-fallback");
-  menuDetailImage.dataset.originalSrc = item.originalImage || "";
-  menuDetailImage.src = enhancedMenuImage(item.originalImage || item.image, "contain");
+  const directImage = item.image === item.originalImage;
+  menuDetailImage.dataset.originalSrc = directImage ? "" : item.originalImage || "";
+  menuDetailImage.src = directImage ? item.image : enhancedMenuImage(item.originalImage || item.image, "contain");
   menuDetailImage.alt = isArabic ? `صورة ${displayName}` : `${displayName} dish`;
   menuDetailCategory.textContent = currentCategoryLabel(item.category);
   menuDetailName.textContent = displayName;
@@ -2071,7 +2097,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 initializeStaticTranslations();
 setLanguage(currentLanguage, false);
 window.setInterval(updateHeroClock, 1000);
-loadOfficialMenu();
+startMenu();
 window.setInterval(refreshOfficialMenuIfStale, MENU_REFRESH_INTERVAL_MS);
 window.addEventListener("focus", refreshOfficialMenuIfStale);
 document.addEventListener("visibilitychange", () => {
