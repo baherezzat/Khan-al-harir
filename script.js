@@ -1080,17 +1080,67 @@ function renderCategories() {
   });
 }
 
+// Drawing all ~300 dishes at once freezes weaker phones, so only the first
+// sections are drawn up front and the rest as the visitor approaches them.
+const EAGER_DISHES = 8;
+const pendingMenuSections = new Map(); // category id -> dishes not drawn yet
+const drawnMenuCategories = new Set(); // stay drawn when the menu re-renders
+const menuSectionObserver = "IntersectionObserver" in window
+  ? new IntersectionObserver(entries => {
+    const near = entries.filter(entry => entry.isIntersecting);
+    if (near.length) drawMenuThrough(near[near.length - 1].target.dataset.menuCategory);
+  }, { rootMargin: "1200px 0px" })
+  : null;
+
+// Draws every waiting section up to and including the category (or all of
+// them), so nothing above the visitor changes height afterwards.
+function drawMenuThrough(categoryId) {
+  if (categoryId && !pendingMenuSections.has(categoryId)) return;
+  for (const [id, dishes] of [...pendingMenuSections]) {
+    const section = [...menuGrid.children].find(child => child.dataset.menuCategory === id);
+    const grid = section.querySelector(".menu-grid");
+    grid.innerHTML = dishes.map(menuCard).join("");
+    grid.classList.remove("is-pending");
+    menuSectionObserver?.unobserve(section);
+    pendingMenuSections.delete(id);
+    if (!state.query.trim()) drawnMenuCategories.add(id);
+    if (id === categoryId) return;
+  }
+}
+
+function watchPendingMenuSections() {
+  menuSectionObserver?.disconnect();
+  if (!menuSectionObserver) return drawMenuThrough();
+  [...menuGrid.children].forEach(section => {
+    if (pendingMenuSections.has(section.dataset.menuCategory)) menuSectionObserver.observe(section);
+  });
+}
+
+// Links to content below the menu need its final height before they scroll.
+document.addEventListener("click", event => {
+  const id = event.target.closest?.('a[href^="#"]')?.getAttribute("href").slice(1);
+  const target = id && document.getElementById(id);
+  if (target && menuGrid.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING) drawMenuThrough();
+}, true);
+window.addEventListener("beforeprint", () => drawMenuThrough());
+
 function renderMenu() {
   const matches = filteredItems();
   const visibleItems = matches;
+  let drawnDishes = 0;
+  pendingMenuSections.clear();
   menuGrid.innerHTML = menuCategories.map(category => {
     const dishes = visibleItems.filter(item => item.category === category.id);
     if (!dishes.length) return "";
+    const draw = drawnDishes < EAGER_DISHES || drawnMenuCategories.has(category.id);
+    if (draw) drawnDishes += dishes.length;
+    else pendingMenuSections.set(category.id, dishes);
     return `<section class="menu-category-section" data-menu-category="${escapeHTML(category.id)}" aria-labelledby="menu-heading-${escapeHTML(category.id)}">
       <h3 class="menu-category-heading" id="menu-heading-${escapeHTML(category.id)}">${escapeHTML(currentCategoryLabel(category.id))}</h3>
-      <div class="menu-grid">${dishes.map(menuCard).join("")}</div>
+      <div class="menu-grid${draw ? "" : " is-pending"}" style="--dishes: ${dishes.length}">${draw ? dishes.map(menuCard).join("") : ""}</div>
     </section>`;
   }).join("");
+  watchPendingMenuSections();
   emptyState.hidden = menuLoadState === "loading" || matches.length !== 0;
   menuGrid.hidden = matches.length === 0;
   clearSearch.hidden = state.query.length === 0;
@@ -1159,6 +1209,7 @@ function chooseCategory(category, shouldScroll = false) {
   const sections = [...menuGrid.querySelectorAll("[data-menu-category]")];
   const target = category === "all" ? sections[0] : sections.find(section => section.dataset.menuCategory === category);
   if (!target) return;
+  drawMenuThrough(target.dataset.menuCategory);
   setActiveMenuCategory(category);
   if (shouldScroll) {
     const offset = siteHeader.getBoundingClientRect().height + document.querySelector(".category-wrap").getBoundingClientRect().height + 12;
