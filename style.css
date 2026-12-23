@@ -1,3 +1,22 @@
+/* Site fonts: the same Google Fonts files, trimmed to the characters the site
+   uses. The first group is the full files, downloaded only for rare characters. */
+@font-face { font-family: "Noto Kufi Arabic"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("https://fonts.gstatic.com/s/notokufiarabic/v27/CSRk4ydQnPyaDxEXLFF6LZVLKrodrOYFFkCqIzAUWw.woff2") format("woff2"); unicode-range: U+600-6FF, U+750-77F, U+8A0-8FF, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Noto Kufi Arabic"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("https://fonts.gstatic.com/s/notokufiarabic/v27/CSRk4ydQnPyaDxEXLFF6LZVLKrodrOMFFkCqIzA.woff2") format("woff2"); unicode-range: U+A1-FF, U+152-153, U+20AC, U+2122; }
+@font-face { font-family: "Noto Naskh Arabic"; font-style: normal; font-weight: 500 700; font-display: swap; src: url("https://fonts.gstatic.com/s/notonaskharabic/v44/RrQKbpV-9Dd1b1OAGA6M9PkyDuVBeN2DHV2mLXgzTrc.woff2") format("woff2"); unicode-range: U+600-6FF, U+750-77F, U+8A0-8FF, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Noto Naskh Arabic"; font-style: normal; font-weight: 500 700; font-display: swap; src: url("https://fonts.gstatic.com/s/notonaskharabic/v44/RrQKbpV-9Dd1b1OAGA6M9PkyDuVBeN2GHV2mLXgz.woff2") format("woff2"); unicode-range: U+A1-FF, U+152-153, U+20AC, U+2122; }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSvfedN4.woff2") format("woff2"); unicode-range: U+A1-FF, U+152-153, U+20AC, U+2122; }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeP2Xz5c.woff2") format("woff2"); unicode-range: U+A1-FF, U+152-153, U+20AC, U+2122; }
+@font-face { font-family: "Noto Kufi Arabic"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/noto-kufi-arabic-arabic.woff2") format("woff2"); unicode-range: U+60C, U+61B, U+61F, U+621-63A, U+640-652, U+660-66C, U+670, U+67E, U+686, U+6A4, U+6AF, U+6CC, U+200C-200E; }
+@font-face { font-family: "Noto Kufi Arabic"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/noto-kufi-arabic-latin.woff2") format("woff2"); unicode-range: U+20-7E, U+A0, U+A9, U+AB, U+B7, U+BB, U+D7, U+2013-2014, U+2018-201A, U+201C-201D, U+2022, U+2026, U+2212; }
+@font-face { font-family: "Noto Naskh Arabic"; font-style: normal; font-weight: 500 700; font-display: swap; src: url("assets/fonts/noto-naskh-arabic-arabic.woff2") format("woff2"); unicode-range: U+60C, U+61B, U+61F, U+621-63A, U+640-652, U+660-66C, U+670, U+67E, U+686, U+6A4, U+6AF, U+6CC, U+200C-200E; }
+@font-face { font-family: "Noto Naskh Arabic"; font-style: normal; font-weight: 500 700; font-display: swap; src: url("assets/fonts/noto-naskh-arabic-latin.woff2") format("woff2"); unicode-range: U+20-7E, U+A0, U+A9, U+AB, U+B7, U+BB, U+D7, U+2013-2014, U+2018-201A, U+201C-201D, U+2022, U+2026, U+2212; }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/manrope-latin.woff2") format("woff2"); unicode-range: U+20-7E, U+A0, U+A9, U+AB, U+B7, U+BB, U+D7, U+2013-2014, U+2018-201A, U+201C-201D, U+2022, U+2026, U+2191, U+2193, U+2212; }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("assets/fonts/fraunces-latin.woff2") format("woff2"); unicode-range: U+20-7E, U+A0, U+A9, U+AB, U+B7, U+BB, U+D7, U+2013-2014, U+2018-201A, U+201C-201D, U+2022, U+2026, U+2212; }
+@font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/instrument-serif-latin-full.woff2") format("woff2"); unicode-range: U+20-7E, U+A0, U+A9, U+AB, U+B7, U+BB, U+D7, U+2013-2014, U+2018-201A, U+201C-201D, U+2022, U+2026, U+2212; }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("assets/fonts/instrument-serif-italic-latin-full.woff2") format("woff2"); unicode-range: U+20-7E, U+A0, U+A9, U+AB, U+B7, U+BB, U+D7, U+2013-2014, U+2018-201A, U+201C-201D, U+2022, U+2026, U+2212; }
+/* Only the letters of the restaurant name, so Arabic pages skip the full file. */
+@font-face { font-family: "Fraunces Brand"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("assets/fonts/fraunces-brand.woff2") format("woff2"); unicode-range: U+20, U+41, U+48, U+4B, U+61, U+68-69, U+6C, U+6E, U+72; }
+
 /* Khan Al Harir — mobile-first editorial restaurant design */
 :root {
   /* Primitive palette */
@@ -210,7 +229,7 @@ h2 em, h1 em { font-weight: 400; }
 .brand { display: inline-flex; min-height: 48px; align-items: center; gap: 10px; }
 .brand img { width: 54px; height: 54px; border-radius: 50%; }
 .brand-copy { display: grid; line-height: 1.05; }
-.brand-copy strong { font-family: var(--serif); font-size: 18px; font-weight: 500; letter-spacing: -.04em; }
+.brand-copy strong { font-family: "Fraunces Brand", var(--serif); font-size: 18px; font-weight: 500; letter-spacing: -.04em; }
 .brand-copy span { margin-top: 4px; font-family: var(--arabic-serif); font-size: 12px; }
 .desktop-nav, .header-order { display: none; }
 .cart-trigger {
@@ -534,7 +553,7 @@ html[lang="en"] .hero h1 {
 .about-signature { display: flex; align-items: center; gap: 14px; margin-top: 16px; border-top: 1px solid var(--p-line); padding-top: 16px; }
 .about-signature img { width: 60px; height: 60px; border-radius: 50%; }
 .about-signature p { display: grid; }
-.about-signature strong { font-family: var(--serif); font-size: 23px; font-weight: 500; letter-spacing: -.03em; }
+.about-signature strong { font-family: "Fraunces Brand", var(--serif); font-size: 23px; font-weight: 500; letter-spacing: -.03em; }
 .about-signature span { color: var(--text-soft); font-size: 12px; }
 
 /* Gallery */
@@ -598,7 +617,7 @@ html[lang="en"] .hero h1 {
 .footer-brand { display: inline-flex; width: fit-content; align-items: center; gap: 14px; }
 .footer-brand img { width: 84px; height: 84px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(226, 183, 88, .32), 0 10px 30px rgba(0, 0, 0, .22); }
 .footer-brand > span { display: grid; }
-.footer-brand strong { font-family: var(--serif); font-size: 28px; font-weight: 400; letter-spacing: -.04em; }
+.footer-brand strong { font-family: "Fraunces Brand", var(--serif); font-size: 28px; font-weight: 400; letter-spacing: -.04em; }
 .footer-brand span span { font-family: var(--arabic-serif); }
 .footer-top nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
 .footer-top nav a { display: inline-flex; min-height: 44px; align-items: center; font-size: 13px; font-weight: 600; }

@@ -20,6 +20,12 @@ test("the page is Arabic before any script runs", () => {
   assert.match(html, /<h1[^>]*>\s*نكهات أصيلة/);
 });
 
+test("photos that wait for the cover photo are all released by the script", () => {
+  const waiting = html.match(/data-after-hero-src="assets\/[^"]+"/g) || [];
+  assert.equal(waiting.length, 4);
+  assert.match(script, /querySelectorAll\("img\[data-after-hero-src\]"\)/);
+});
+
 test("no translatable static text is left in English in index.html", () => {
   const body = html.slice(html.indexOf("<body"));
   const english = table("staticTextAr")

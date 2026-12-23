@@ -2132,6 +2132,20 @@ document.addEventListener("error", event => {
   image.classList.add("has-fallback");
 }, true);
 
+// On slow connections the cover photo comes first: the other large photos
+// wait for it instead of sharing the connection with it.
+function loadPhotosAfterHero() {
+  document.querySelectorAll("img[data-after-hero-src]").forEach(image => {
+    if (image.dataset.afterHeroSrcset) image.srcset = image.dataset.afterHeroSrcset;
+    image.src = image.dataset.afterHeroSrc;
+    image.removeAttribute("data-after-hero-src");
+    image.removeAttribute("data-after-hero-srcset");
+  });
+}
+const heroImage = document.querySelector(".hero-image");
+if (heroImage.complete) loadPhotosAfterHero();
+else ["load", "error"].forEach(type => heroImage.addEventListener(type, loadPhotosAfterHero, { once: true }));
+
 // Header state and active desktop navigation.
 function updateHeader() {
   siteHeader.classList.toggle("is-scrolled", window.scrollY > 24);
